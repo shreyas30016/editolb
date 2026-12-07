@@ -7,13 +7,23 @@ const HeroScene3D = lazy(() =>
 export function Hero() {
   return (
     <section className="relative overflow-hidden pt-20 pb-24 sm:pt-24 sm:pb-28">
-      {/* Warm ambient glow on the right */}
+      {/* Warm ambient glow on the right (desktop) */}
       <div
         aria-hidden="true"
-        className="hero-ambient-glow pointer-events-none absolute inset-0"
+        className="hero-ambient-glow pointer-events-none absolute inset-0 hidden lg:block"
       />
 
-      {/* Custom 3D extruded EditoLabs isometric E sculpture */}
+      {/* Mobile & tablet living gradient animation matching EditoLabs palette */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden lg:hidden"
+      >
+        <div className="mobile-gradient-sweep absolute inset-0" />
+        <div className="mobile-gradient-orb-a absolute -top-16 -right-16 h-72 w-72 rounded-full blur-2xl" />
+        <div className="mobile-gradient-orb-b absolute -bottom-20 -left-16 h-64 w-64 rounded-full blur-2xl" />
+      </div>
+
+      {/* Custom 3D extruded EditoLabs isometric E sculpture (desktop only) */}
       <Suspense fallback={null}>
         <HeroScene3D />
       </Suspense>

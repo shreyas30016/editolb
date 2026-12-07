@@ -42,8 +42,22 @@ function makeShape(points: Array<[number, number]>): THREE.Shape {
 export function HeroScene3D() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [webglFailed, setWebglFailed] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(min-width: 1024px)').matches
+      : true
+  );
 
   useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    setIsDesktop(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    if (!isDesktop) return;
     const container = containerRef.current;
     if (!container) return;
 
@@ -389,9 +403,9 @@ export function HeroScene3D() {
         container.removeChild(canvas);
       }
     };
-  }, []);
+  }, [isDesktop]);
 
-  if (webglFailed) {
+  if (webglFailed || !isDesktop) {
     return null;
   }
 
@@ -399,7 +413,7 @@ export function HeroScene3D() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 opacity-35 lg:inset-y-0 lg:right-0 lg:left-auto lg:w-[54%] lg:opacity-100"
+      className="pointer-events-none hidden lg:block lg:absolute lg:inset-y-0 lg:right-0 lg:left-auto lg:z-0 lg:w-[54%]"
       style={{
         maskImage:
           'radial-gradient(ellipse 78% 80% at 54% 50%, black 52%, transparent 100%)',
