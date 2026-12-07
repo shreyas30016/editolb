@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react';
+import { HeroMobileBg } from './HeroMobileBg';
 
 const HeroScene3D = lazy(() =>
   import('./HeroScene3D').then((m) => ({ default: m.HeroScene3D }))
@@ -13,20 +14,23 @@ export function Hero() {
         className="hero-ambient-glow pointer-events-none absolute inset-0 hidden lg:block"
       />
 
-      {/* Mobile & tablet living gradient animation matching EditoLabs palette */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden lg:hidden"
-      >
-        <div className="mobile-gradient-sweep absolute inset-0" />
-        <div className="mobile-gradient-orb-a absolute -top-16 -right-16 h-72 w-72 rounded-full blur-2xl" />
-        <div className="mobile-gradient-orb-b absolute -bottom-20 -left-16 h-64 w-64 rounded-full blur-2xl" />
-      </div>
+      {/* Mobile & tablet living aurora + floating ember motes */}
+      <HeroMobileBg />
 
       {/* Custom 3D extruded EditoLabs isometric E sculpture (desktop only) */}
       <Suspense fallback={null}>
         <HeroScene3D />
       </Suspense>
+
+      {/* Top & bottom dissolve scrims so Hero melts seamlessly into surrounding sections */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-20 bg-gradient-to-b from-[#050506] via-[#050506]/45 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-28 bg-gradient-to-t from-[#050506] via-[#050506]/75 to-transparent"
+      />
 
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         <div className="max-w-2xl">
