@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="topArm" x1="10" y1="35" x2="58" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="55%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FFB300"/>
+    </linearGradient>
+    <linearGradient id="topWing" x1="36" y1="18" x2="84" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="35%" stop-color="#FFF8E1"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="midBar" x1="36" y1="62" x2="74" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF9800"/>
+      <stop offset="45%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="botHook" x1="12" y1="55" x2="62" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF5722"/>
+      <stop offset="50%" stop-color="#FF7000"/>
+      <stop offset="100%" stop-color="#FFC107"/>
+    </linearGradient>
+    <linearGradient id="botWing" x1="54" y1="82" x2="90" y2="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFA000"/>
+      <stop offset="60%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FFFDE7"/>
+    </linearGradient>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#070709"/>
+  <path d="M10.5 34.5C10.5 31.8 12 29.5 14.3 28.2L49.5 8.2C51.6 7 54.1 7 56.2 8.2L55.5 25L10.5 50.8V34.5Z" fill="url(#topArm)"/>
+  <path d="M33.5 17.3L49.5 8.2C51.6 7 54.1 7 56.2 8.2L87 25.5L72.2 34L44.5 18.6L33.5 24.8V17.3Z" fill="url(#topWing)"/>
+  <path d="M35.8 48.8L60.8 34.5L76.6 43.4L35.8 66.2V48.8Z" fill="url(#midBar)"/>
+  <path d="M32.4 47.6V65.6L64.8 84.3L54.2 90.4C51.9 91.7 49.1 91.7 46.8 90.4L14.3 71.7C12 70.4 10.5 68.1 10.5 65.4V60.2L32.4 47.6Z" fill="url(#botHook)"/>
+  <path d="M52.8 75L76.8 61.3L92.5 70.3L68.6 84L52.8 75Z" fill="url(#botWing)"/>
+</svg>

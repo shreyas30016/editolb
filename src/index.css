@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #050506;
+    color: #f4f4f5;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+}
+
+/* Warm amber-orange gradient button matching the Stitch design */
+.btn-brand-gradient {
+  background: linear-gradient(90deg, #f59e0b 0%, #f97316 55%, #ea580c 100%);
+  box-shadow: 0 0 24px -4px rgba(249, 115, 22, 0.45);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.btn-brand-gradient:hover {
+  filter: brightness(1.07);
+  box-shadow: 0 0 32px -2px rgba(249, 115, 22, 0.65);
+  transform: translateY(-1px);
+}
+
+.btn-brand-gradient:active {
+  transform: translateY(0);
+}
+
+/* Subtle card surface with top-left warm ambient tint */
+.card-obsidian {
+  background-color: #0b0b0d;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+
+.card-obsidian:hover {
+  border-color: rgba(249, 115, 22, 0.28);
+}
+
+/* Hero warm ambient right-side glow */
+.hero-ambient-glow {
+  background: radial-gradient(
+    ellipse 58% 62% at 72% 48%,
+    rgba(249, 115, 22, 0.22) 0%,
+    rgba(217, 119, 6, 0.11) 36%,
+    rgba(120, 53, 15, 0.04) 62%,
+    transparent 82%
+  );
+}
+
+/* Contact form warm ambient bottom-right glow */
+.contact-form-surface {
+  background:
+    radial-gradient(
+      circle at 85% 95%,
+      rgba(234, 88, 12, 0.16) 0%,
+      rgba(180, 83, 9, 0.06) 45%,
+      transparent 75%
+    ),
+    #0e0e11;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
