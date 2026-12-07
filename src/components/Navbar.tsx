@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Mail, Menu, X } from 'lucide-react';
+import { Instagram, Mail, Menu, X } from 'lucide-react';
 import { CONTACT_INFO, NAV_LINKS } from '../data/siteContent';
 import { Logo } from './Logo';
 
@@ -29,6 +29,16 @@ export function Navbar() {
             className="btn-brand-gradient rounded-full px-4 py-2 text-[13px] font-semibold text-neutral-950"
           >
             Start a project
+          </a>
+          <a
+            href={CONTACT_INFO.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Instagram (${CONTACT_INFO.instagramHandle})`}
+            title={`Instagram (${CONTACT_INFO.instagramHandle})`}
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-zinc-300 transition-colors hover:border-orange-400/50 hover:bg-orange-500/15 hover:text-orange-300"
+          >
+            <Instagram className="h-4 w-4" />
           </a>
           <a
             href={`mailto:${CONTACT_INFO.email}`}
@@ -64,13 +74,33 @@ export function Navbar() {
                 {item.label}
               </a>
             ))}
-            <a
-              href="#contact"
-              onClick={() => setMobileOpen(false)}
-              className="btn-brand-gradient mt-2 inline-flex justify-center rounded-full px-4 py-2.5 text-sm font-semibold text-neutral-950"
-            >
-              Start a project
-            </a>
+            <div className="mt-2 flex items-center gap-2.5">
+              <a
+                href="#contact"
+                onClick={() => setMobileOpen(false)}
+                className="btn-brand-gradient inline-flex flex-1 justify-center rounded-full px-4 py-2.5 text-sm font-semibold text-neutral-950"
+              >
+                Start a project
+              </a>
+              <a
+                href={CONTACT_INFO.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Instagram (${CONTACT_INFO.instagramHandle})`}
+                onClick={() => setMobileOpen(false)}
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-zinc-300 transition-colors hover:border-orange-400/50 hover:bg-orange-500/15 hover:text-orange-300"
+              >
+                <Instagram className="h-4 w-4" />
+              </a>
+              <a
+                href={`mailto:${CONTACT_INFO.email}`}
+                aria-label={`Email ${CONTACT_INFO.email}`}
+                onClick={() => setMobileOpen(false)}
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-zinc-300 transition-colors hover:border-orange-400/50 hover:bg-orange-500/15 hover:text-orange-300"
+              >
+                <Mail className="h-4 w-4" />
+              </a>
+            </div>
           </nav>
         </div>
       )}

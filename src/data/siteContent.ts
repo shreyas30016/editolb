@@ -167,6 +167,8 @@ export const FAQS: FaqItem[] = [
 
 export const CONTACT_INFO = {
   email: 'letsbuild@editolabs.co.in',
+  instagram: 'https://www.instagram.com/editolabs.co.in/',
+  instagramHandle: '@editolabs.co.in',
   location: 'Maharashtra, India',
   responseWindow: 'Within 24 hours',
   availability: 'Booking new builds for this month',

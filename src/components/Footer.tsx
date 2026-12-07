@@ -1,3 +1,4 @@
+import { Instagram } from 'lucide-react';
 import { CONTACT_INFO, FOOTER_NAV_LINKS } from '../data/siteContent';
 import { Logo } from './Logo';
 
@@ -43,6 +44,18 @@ export function Footer() {
                   className="font-medium text-orange-400 transition-colors hover:text-orange-300"
                 >
                   {CONTACT_INFO.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={CONTACT_INFO.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="EditoLabs on Instagram"
+                  className="inline-flex items-center gap-1.5 font-medium text-zinc-300 transition-colors hover:text-orange-300"
+                >
+                  <Instagram className="h-3.5 w-3.5 text-zinc-400" />
+                  <span>{CONTACT_INFO.instagramHandle}</span>
                 </a>
               </li>
               <li className="text-zinc-400">{CONTACT_INFO.location}</li>

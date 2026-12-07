@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Clock,
   Copy,
+  Instagram,
   Loader2,
   Mail,
   MapPin,
@@ -383,6 +384,25 @@ export function Contact() {
                       className="mt-0.5 block text-sm font-semibold text-white transition-colors hover:text-orange-400"
                     >
                       {CONTACT_INFO.email}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-orange-400/25 bg-orange-500/10 text-orange-300">
+                    <Instagram className="h-3.5 w-3.5" />
+                  </span>
+                  <div>
+                    <div className="text-[10px] font-semibold tracking-[0.12em] text-zinc-500 uppercase">
+                      Instagram
+                    </div>
+                    <a
+                      href={CONTACT_INFO.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-0.5 block text-sm font-semibold text-white transition-colors hover:text-orange-400"
+                    >
+                      {CONTACT_INFO.instagramHandle}
                     </a>
                   </div>
                 </div>
