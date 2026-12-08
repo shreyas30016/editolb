@@ -13,7 +13,7 @@ import {
 import { STUDIO_CONTACT } from '../data/studioData';
 
 const PROJECT_TYPES = ['Website', 'Web App', 'AI Software', 'Not sure yet'];
-const BUDGET_OPTIONS = ['₹75k – ₹1.5L', '₹1.5L – ₹4L', '₹4L+', 'Not sure yet'];
+const BUDGET_OPTIONS = ['₹15k – ₹35k', '₹35k – ₹75k', '₹75k+', 'Not sure yet'];
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
 interface ContactPageProps {

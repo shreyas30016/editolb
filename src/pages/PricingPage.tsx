@@ -115,10 +115,10 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                       '/contact',
                       tier.prefillType,
                       tier.id === 'sprint'
-                        ? '₹75k – ₹1.5L'
+                        ? '₹15k – ₹35k'
                         : tier.id === 'custom'
-                          ? '₹1.5L – ₹4L'
-                          : '₹1.5L – ₹4L'
+                          ? '₹35k – ₹75k'
+                          : '₹15k – ₹35k'
                     )
                   }
                   className={`inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors ${
@@ -149,13 +149,13 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                     Capability
                   </th>
                   <th className="px-6 py-4 font-bold text-white">
-                    Focused Sprint
+                    Website Sprint
                   </th>
                   <th className="px-6 py-4 font-bold text-[#ffb800]">
-                    Custom Product Build
+                    Custom App / MVP
                   </th>
                   <th className="px-6 py-4 font-bold text-white">
-                    Studio Partner
+                    Monthly Support
                   </th>
                 </tr>
               </thead>
