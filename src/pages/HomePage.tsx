@@ -120,8 +120,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
             {/* Right Visual Showcase Column */}
             <div className="lg:col-span-5">
-              {/* Desktop 3D Animated EditoLabs Emblem */}
-              <div className="hidden h-[260px] w-full lg:block">
+              {/* 3D Animated EditoLabs Emblem (dedicated slot, never behind text) */}
+              <div className="mb-4 h-[210px] w-full sm:h-[240px] lg:h-[260px]">
                 <Suspense fallback={null}>
                   <HeroScene3D />
                 </Suspense>

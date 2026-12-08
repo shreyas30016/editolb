@@ -1,7 +1,11 @@
+import { lazy, Suspense } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { EditoMark } from '../components/Logo';
 import { STUDIO_CONTACT, STUDIO_PRINCIPLES } from '../data/studioData';
 import type { RoutePath } from '../types';
+
+const HeroScene3D = lazy(() =>
+  import('../components/HeroScene3D').then((m) => ({ default: m.HeroScene3D }))
+);
 
 interface AboutPageProps {
   onNavigate: (path: RoutePath) => void;
@@ -51,11 +55,13 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="relative flex aspect-square max-w-md items-center justify-center rounded-3xl border border-white/10 bg-[#0e0e10] p-10 mx-auto">
-              <div className="flex h-52 w-52 items-center justify-center rounded-full border border-white/10 bg-[#050505]/80 shadow-[0_0_60px_-12px_rgba(255,140,0,0.45)]">
-                <EditoMark className="edito-glow-lg h-28 w-28" />
+            <div className="relative mx-auto flex aspect-square max-w-md flex-col items-center justify-center overflow-hidden rounded-3xl border border-white/10 bg-[#0e0e10] p-6">
+              <div className="h-full w-full pb-8">
+                <Suspense fallback={null}>
+                  <HeroScene3D />
+                </Suspense>
               </div>
-              <div className="font-mono-code absolute bottom-6 text-xs text-[#a8a8b0]">
+              <div className="font-mono-code pointer-events-none absolute bottom-5 text-xs text-[#a8a8b0]">
                 {STUDIO_CONTACT.location} &middot; Independent Studio
               </div>
             </div>
