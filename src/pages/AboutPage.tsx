@@ -31,11 +31,11 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#a8a8b0] sm:text-lg">
               EditoLabs is a new, independent software studio based in{' '}
-              <span className="text-white">{STUDIO_CONTACT.location}</span>. It
-              started right at home—after building{' '}
-              <span className="text-white">VSC OS</span>, a mobile app for our
-              father&apos;s retail shop, we set out to build practical websites,
-              apps, and tools for small businesses and founders.
+              <span className="text-white">{STUDIO_CONTACT.location}</span>.
+              After building <span className="text-white">VSC OS</span>, a
+              mobile app running daily operations for a local retail business,
+              we set out to build practical websites, apps, and tools for growing
+              companies and founders.
             </p>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#a8a8b0]">
               Because we&apos;re early and founder-led, every client gets our

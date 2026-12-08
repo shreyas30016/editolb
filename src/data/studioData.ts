@@ -355,18 +355,18 @@ export const CASE_STUDIES: CaseStudy[] = [
     tag: 'SHIPPED BUILD · MOBILE APP',
     title: 'VSC OS — Shop Operations Mobile App',
     summary:
-      'Custom mobile application built for a family-run retail shop to handle day-to-day store workflows from a phone.',
-    metricPrimary: 'Real-world shop use',
+      'Custom mobile application built for a local retail business to handle day-to-day store workflows from a phone.',
+    metricPrimary: 'Real-world retail use',
     architecture: 'Mobile App',
     metricLatency: 'Shipped build',
     clientContext:
-      'Built directly for our family retail shop before launching EditoLabs—solving real everyday shop floor needs rather than working off generic templates.',
+      'Built for an active retail store in Maharashtra before launching EditoLabs—solving real everyday shop-floor workflows rather than working off generic templates.',
     highlights: [
-      'Designed around actual daily shop workflows and mobile usability',
+      'Designed around actual daily store operations and mobile usability',
       'Clean, fast interface built to be operated easily on the counter',
-      'End-to-end ownership from initial requirement gathering to live shop use',
+      'End-to-end delivery from requirement scoping to live store use',
     ],
-    delivery: 'Shipped · Built for family retail shop',
+    delivery: 'Shipped · Built for a local retail business',
   },
   {
     id: 'launch-site',

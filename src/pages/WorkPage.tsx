@@ -43,9 +43,9 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
           </h1>
           <p className="mt-4 text-base leading-relaxed text-[#a8a8b0] sm:text-lg">
             We&apos;re a new studio—starting honestly with{' '}
-            <span className="text-white">VSC OS</span>, the mobile app built for
-            our family&apos;s retail shop, alongside sample blueprints showing
-            how we structure client websites, portals, and AI workflows.
+            <span className="text-white">VSC OS</span>, a mobile app built for a
+            local retail business, alongside sample blueprints showing how we
+            structure client websites, portals, and AI workflows.
           </p>
         </div>
 
