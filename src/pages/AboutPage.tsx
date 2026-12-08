@@ -43,7 +43,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               into your own GitHub repository.
             </p>
 
-            <div className="mt-8">
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <button
                 type="button"
                 onClick={() => onNavigate('/contact')}
@@ -52,6 +52,28 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 <span>Work with us</span>
                 <ArrowUpRight className="h-4 w-4" />
               </button>
+              <a
+                href={STUDIO_CONTACT.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0e0e10] px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:border-[#ffb800]/50 hover:text-[#ffb800]"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  className="h-4 w-4 text-[#ffb800]"
+                >
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+                <span>{STUDIO_CONTACT.instagramHandle}</span>
+              </a>
             </div>
           </div>
 

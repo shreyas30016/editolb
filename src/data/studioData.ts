@@ -16,6 +16,8 @@ import type {
 
 export const STUDIO_CONTACT = {
   email: 'letsbuild@editolabs.co.in',
+  instagramUrl: 'https://www.instagram.com/editolabs.co.in',
+  instagramHandle: '@editolabs.co.in',
   location: 'Maharashtra, India',
   responseWindow: 'Replies within 24 hours',
   availability: 'Booking new builds for this month',
