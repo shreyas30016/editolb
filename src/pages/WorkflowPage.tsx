@@ -39,9 +39,16 @@ export function WorkflowPage({ onNavigate }: WorkflowPageProps) {
             From raw brief to production release.
           </h1>
           <p className="mt-4 text-base leading-relaxed text-[#a8a8b0] sm:text-lg">
-            Every project follows five clear checkpoints with weekly working
+            Every project follows five clear checkpoints with frequent working
             staging links and zero black-box surprises.
           </p>
+          <div className="mt-5 inline-flex items-center gap-2.5 rounded-full border border-[#ffb800]/35 bg-[#ffb800]/10 px-4 py-2 text-xs font-medium text-[#fff3c4]">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#ffb800]" />
+            <span>
+              Completion time depends on project complexity &mdash; your project
+              might be ready within 1 week as well.
+            </span>
+          </div>
         </div>
 
         {/* 5-Step Horizontal Selector */}

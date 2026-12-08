@@ -34,7 +34,7 @@ export const ORBITAL_STAGES: OrbitalStage[] = [
     id: 'scopes',
     verb: 'Scopes.',
     stageCode: 'STAGE 01 · SCOPES',
-    timeline: 'Week 1–2',
+    timeline: 'Day 1–2',
     title: 'Architecture & Flow Brief',
     milestones: [
       { label: 'Technical Spec', status: 'Signed Off' },
@@ -46,7 +46,7 @@ export const ORBITAL_STAGES: OrbitalStage[] = [
     id: 'designs',
     verb: 'Designs.',
     stageCode: 'STAGE 02 · DESIGNS',
-    timeline: 'Week 2–3',
+    timeline: 'Day 2–4',
     title: 'Design System & Prototypes',
     milestones: [
       { label: 'Component Tokens', status: 'Locked' },
@@ -58,7 +58,7 @@ export const ORBITAL_STAGES: OrbitalStage[] = [
     id: 'builds',
     verb: 'Builds.',
     stageCode: 'STAGE 03 · BUILDS',
-    timeline: 'Week 3–6',
+    timeline: 'Rapid Sprints',
     title: 'Weekly Production Sprints',
     milestones: [
       { label: 'API & Schema', status: 'Merged' },
@@ -70,7 +70,7 @@ export const ORBITAL_STAGES: OrbitalStage[] = [
     id: 'tests',
     verb: 'Tests.',
     stageCode: 'STAGE 04 · TESTS',
-    timeline: 'Week 6–7',
+    timeline: 'Pre-Launch QA',
     title: 'QA & Security Verification',
     milestones: [
       { label: 'Viewport & Flow QA', status: 'Passing' },
@@ -82,7 +82,7 @@ export const ORBITAL_STAGES: OrbitalStage[] = [
     id: 'ships',
     verb: 'Ships.',
     stageCode: 'STAGE 05 · SHIPS',
-    timeline: 'Launch Week',
+    timeline: 'Launch (1 wk+)',
     title: 'Launch & Clean Handover',
     milestones: [
       { label: 'Cloud Deployment', status: 'Live' },
@@ -166,7 +166,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
       'Headless CMS so your team edits pages freely',
       'Analytics, lead capture & email/CRM webhook setup',
     ],
-    timeline: '2–4 weeks typical launch',
+    timeline: 'From 1 week · Depends on complexity',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
   },
   {
@@ -182,7 +182,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
       'Razorpay / Stripe subscriptions & milestone billing',
       'Cross-platform mobile/desktop clients via Flutter',
     ],
-    timeline: '4–10 weeks typical build',
+    timeline: '2–5 weeks · Depends on complexity',
     stack: ['React', 'Flutter', 'Supabase', 'PostgreSQL'],
   },
   {
@@ -246,7 +246,7 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
   {
     number: '01',
     title: 'Scope',
-    timeline: 'Week 1–2',
+    timeline: 'Day 1–2',
     summary:
       'We map your operational bottlenecks, user flows, and integrations into a concrete milestone plan before writing production code.',
     deliverable: 'Signed architecture brief & fixed milestone schedule',
@@ -254,7 +254,7 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
   {
     number: '02',
     title: 'Design',
-    timeline: 'Week 2–3',
+    timeline: 'Day 2–3',
     summary:
       'Interactive layouts, component tokens, and edge-case states reviewed together so UI clarity is locked early.',
     deliverable: 'Design tokens & clickable component previews',
@@ -262,7 +262,7 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
   {
     number: '03',
     title: 'Build',
-    timeline: 'Week 3–6',
+    timeline: 'Rapid Sprints',
     summary:
       'Iterative full-stack engineering in weekly sprints across frontend, Supabase/Postgres schema, and AI workflows.',
     deliverable: 'Weekly live staging links & merged PRs in your repo',
@@ -270,7 +270,7 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
   {
     number: '04',
     title: 'Verify',
-    timeline: 'Week 6–7',
+    timeline: 'Pre-Launch QA',
     summary:
       'End-to-end QA across viewports, permission boundaries, API error handling, and performance budgets.',
     deliverable: 'Passing QA checklist & security/load review',
@@ -278,7 +278,7 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
   {
     number: '05',
     title: 'Launch & Handover',
-    timeline: 'Launch Week',
+    timeline: 'Go Live',
     summary:
       'Production deployment on your cloud accounts with documentation, repo ownership, and 30 days of free post-launch support.',
     deliverable: 'Production release, runbook & 100% IP transfer',
@@ -376,7 +376,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Sample architecture for company websites combining crisp product storytelling, CMS editing, and fast page loads.',
     metricPrimary: 'SEO & CMS Ready',
     architecture: 'React + Tailwind + CMS',
-    metricLatency: '2–4 wk scope',
+    metricLatency: '1–2 wk scope',
     clientContext:
       'Built for early startups and businesses preparing for launch that need a fast, clean site their team can edit without filing dev tickets.',
     highlights: [
@@ -384,7 +384,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Structured CMS collections for updates, docs, and landing pages',
       'Direct email / CRM lead capture with spam protection',
     ],
-    delivery: 'Sample blueprint · Typical launch: 2–4 weeks',
+    delivery: 'Sample blueprint · From 1 week (depends on scope)',
   },
   {
     id: 'b2b-portal',
@@ -396,7 +396,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Sample workspace architecture unifying client onboarding, role-based approvals, order tracking, and audit logs.',
     metricPrimary: 'Role-isolated RLS',
     architecture: 'React + Supabase',
-    metricLatency: '6–8 wk scope',
+    metricLatency: '3–5 wk scope',
     clientContext:
       'Designed for growing B2B and service teams moving off scattered spreadsheets and email threads into one organized web portal.',
     highlights: [
@@ -404,7 +404,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Multi-step approval workflows with real-time status updates',
       'Exportable activity logs and automated email notifications',
     ],
-    delivery: 'Sample blueprint · Typical build: 6–8 weeks',
+    delivery: 'Sample blueprint · Typical build: 3–5 weeks',
   },
   {
     id: 'ai-triage',
@@ -416,7 +416,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Sample workflow connecting Gemini or Claude to PDFs, invoices, and customer messages with human approval.',
     metricPrimary: 'Schema-validated',
     architecture: 'Gemini / Claude + DB',
-    metricLatency: '4–6 wk scope',
+    metricLatency: '2–4 wk scope',
     clientContext:
       'Designed for teams spending hours manually copying data from PDFs, forms, or support messages into spreadsheets and tools.',
     highlights: [
@@ -424,7 +424,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Source-grounded responses tied strictly to your documents',
       'Clean webhook/API integration into your existing workflow',
     ],
-    delivery: 'Sample blueprint · Typical build: 4–6 weeks',
+    delivery: 'Sample blueprint · Typical build: 2–4 weeks',
   },
 ];
 
@@ -432,7 +432,7 @@ export const PRICING_TIERS: PricingTier[] = [
   {
     id: 'sprint',
     name: 'Website & Launch Sprint',
-    cadence: '2–3 WEEKS',
+    cadence: '1–2 WEEKS',
     priceInr: '₹15,000+',
     billingNote: 'Fixed scope · INR',
     description:
@@ -449,7 +449,7 @@ export const PRICING_TIERS: PricingTier[] = [
   {
     id: 'custom',
     name: 'Custom App / MVP Build',
-    cadence: '4–8 WEEKS',
+    cadence: '2–5 WEEKS',
     priceInr: '₹45,000+',
     billingNote: 'Milestone-based · INR',
     description:
@@ -549,7 +549,7 @@ export const HOME_FAQS: FaqItem[] = [
   {
     question: 'How long does a typical build take?',
     answer:
-      'Focused website sprints typically launch in 2–4 weeks. Custom web apps, portals, and AI-enabled MVPs usually take 4–10 weeks, delivered in weekly testable staging builds.',
+      'Completion time depends on project complexity—focused websites and simpler builds can be ready within 1 week (typically 1–2 weeks), while custom web apps, portals, and AI workflows usually take 2–5 weeks with frequent preview builds.',
   },
   {
     question: 'Do we own the source code and accounts?',
