@@ -26,19 +26,21 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               Studio Story
             </span>
             <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-              Direct engineering, built for you to own.
+              Starting lean. Building honestly.
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#a8a8b0] sm:text-lg">
-              EditoLabs is an independent software engineering studio in{' '}
-              <span className="text-white">{STUDIO_CONTACT.location}</span>.
-              Instead of passing your project through sales layers or rotating
-              freelancers, you work directly with the engineers architecting
-              your database, UI, and deployments each week.
+              EditoLabs is a new, independent software studio based in{' '}
+              <span className="text-white">{STUDIO_CONTACT.location}</span>. It
+              started right at home—after building{' '}
+              <span className="text-white">VSC OS</span>, a mobile app for our
+              father&apos;s retail shop, we set out to build practical websites,
+              apps, and tools for small businesses and founders.
             </p>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#a8a8b0]">
-              We build on proven foundations—React, TypeScript, Flutter,
-              Supabase, and grounded Gemini/Claude integrations—committed directly
-              into your GitHub repository with a 30-day post-launch warranty.
+              Because we&apos;re early and founder-led, every client gets our
+              undivided attention, transparent milestone pricing, and clean
+              React, TypeScript, Flutter, and Supabase code committed straight
+              into your own GitHub repository.
             </p>
 
             <div className="mt-8">

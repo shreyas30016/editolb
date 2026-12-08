@@ -130,12 +130,12 @@ export const HOME_FEATURE_TABS: FeatureTabItem[] = [
   },
   {
     id: 'case-studies',
-    label: 'Architecture Blueprints',
-    eyebrow: 'REFERENCE SYSTEMS',
-    title: 'How We Architect Real Products',
+    label: 'Work & Blueprints',
+    eyebrow: 'REAL WORK + ARCHITECTURE',
+    title: 'VSC OS & System Blueprints',
     description:
-      'Inspect our reference system blueprints across AI document pipelines, multi-tenant SaaS portals, and launch sites.',
-    metric: '4 reference architectures',
+      'See VSC OS—our real-world shop mobile app—alongside how we architect launch websites, B2B portals, and AI tools.',
+    metric: '1 shipped app + 3 blueprints',
     ctaLabel: 'View work & blueprints',
     ctaPath: '/work',
   },
@@ -145,7 +145,7 @@ export const HOME_FEATURE_TABS: FeatureTabItem[] = [
     eyebrow: 'TRANSPARENT BILLING',
     title: 'Fixed Sprints & Studio Retainers',
     description:
-      'Start with a ₹75,000+ focused sprint or a ₹2,50,000+ custom product build with 40/30/30 milestone billing and GST invoicing.',
+      'Start with a ₹75,000+ focused sprint or a ₹2,50,000+ custom product build with 40/30/30 milestone billing and written scope.',
     metric: '30-day warranty included',
     ctaLabel: 'Compare pricing tiers',
     ctaPath: '/pricing',
@@ -179,7 +179,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     deliverables: [
       'Typed database schema & role-based permissions',
       'Real-time dashboards, portals & booking flows',
-      'Razorpay / Stripe subscriptions & GST invoice billing',
+      'Razorpay / Stripe subscriptions & milestone billing',
       'Cross-platform mobile/desktop clients via Flutter',
     ],
     timeline: '4–10 weeks typical build',
@@ -227,7 +227,7 @@ export const SERVICE_MODULES: ServiceModule[] = [
     label: 'Usage & Subscription Billing',
     title: 'Razorpay & Stripe Checkout Architecture',
     summary:
-      'Automated GST-ready invoicing, metered seats, webhook verification, and self-serve upgrade/downgrade flows.',
+      'Automated digital invoicing, metered seats, webhook verification, and self-serve upgrade/downgrade flows.',
     includes:
       'Includes: Signed webhook handlers, plan entitlement checks, trial logic, and billing history UI.',
   },
@@ -347,80 +347,84 @@ export const WORKFLOW_DIAGRAMS: WorkflowDiagram[] = [
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
-    id: 'freight-reconciliation',
-    category: 'AI Systems',
-    tag: 'REFERENCE ARCHITECTURE · AI PIPELINE',
-    title: 'Automated Freight & Invoice Reconciliation',
+    id: 'vsc-os',
+    category: 'Mobile Apps',
+    kind: 'shipped',
+    tag: 'SHIPPED BUILD · MOBILE APP',
+    title: 'VSC OS — Shop Operations Mobile App',
     summary:
-      'Blueprint for matching carrier invoices, LR slips, and POD PDFs against contracted rate cards before payout.',
-    metricPrimary: 'Human-in-the-loop QA',
-    architecture: 'PDF → Vector → ERP',
-    metricLatency: '6-week blueprint',
+      'Custom mobile application built for a family-run retail shop to handle day-to-day store workflows from a phone.',
+    metricPrimary: 'Real-world shop use',
+    architecture: 'Mobile App',
+    metricLatency: 'Shipped build',
     clientContext:
-      'Logistics and distribution teams often spend hours each week reconciling multi-page carrier PDFs against rate sheets in spreadsheets.',
+      'Built directly for our family retail shop before launching EditoLabs—solving real everyday shop floor needs rather than working off generic templates.',
     highlights: [
-      'OCR + Gemini structured extraction with line-item confidence flags',
-      'Side-by-side discrepancy reviewer for finance sign-off',
-      'Clean CSV / webhook export into existing accounting ledgers',
+      'Designed around actual daily shop workflows and mobile usability',
+      'Clean, fast interface built to be operated easily on the counter',
+      'End-to-end ownership from initial requirement gathering to live shop use',
     ],
-    delivery: 'Typical timeline: 5–6 weeks · Full-stack + AI',
-  },
-  {
-    id: 'b2b-portal',
-    category: 'Web Apps',
-    tag: 'REFERENCE ARCHITECTURE · SAAS PORTAL',
-    title: 'Multi-Tenant B2B Operations & Treasury Portal',
-    summary:
-      'Workspace blueprint unifying client onboarding, maker-checker approvals, payout schedules, and audit trails.',
-    metricPrimary: 'Role-isolated RLS',
-    architecture: 'React + Supabase',
-    metricLatency: '8-week blueprint',
-    clientContext:
-      'Growing B2B service teams outgrow email approvals and shared spreadsheets when managing dozens of client accounts.',
-    highlights: [
-      'Supabase Row-Level Security isolating every client workspace',
-      'Multi-step maker-checker approval workflows with real-time updates',
-      'Exportable compliance logs and automated email notifications',
-    ],
-    delivery: 'Typical timeline: 6–8 weeks · React + Supabase',
+    delivery: 'Shipped · Built for family retail shop',
   },
   {
     id: 'launch-site',
     category: 'Websites',
-    tag: 'REFERENCE ARCHITECTURE · LAUNCH SITE',
-    title: 'High-Speed SaaS & Company Launch Website',
+    kind: 'blueprint',
+    tag: 'SAMPLE BLUEPRINT · WEBSITE',
+    title: 'High-Speed Company & Launch Website',
     summary:
-      'Marketing site architecture combining crisp interactive product storytelling, CMS editing, and fast page loads.',
+      'Sample architecture for company websites combining crisp product storytelling, CMS editing, and fast page loads.',
     metricPrimary: 'SEO & CMS Ready',
-    architecture: 'Edge Static + CMS',
-    metricLatency: '3-week blueprint',
+    architecture: 'React + Tailwind + CMS',
+    metricLatency: '2–4 wk scope',
     clientContext:
-      'Founders preparing for a product launch or enterprise outreach need a fast site their team can edit without filing dev tickets.',
+      'Built for early startups and businesses preparing for launch that need a fast, clean site their team can edit without filing dev tickets.',
     highlights: [
       'Responsive 60fps interactions tested across desktop and mobile',
       'Structured CMS collections for updates, docs, and landing pages',
-      'Direct Web3Forms / CRM lead capture with spam protection',
+      'Direct email / CRM lead capture with spam protection',
     ],
-    delivery: 'Typical timeline: 2–4 weeks · React + CMS',
+    delivery: 'Sample blueprint · Typical launch: 2–4 weeks',
   },
   {
-    id: 'support-triage',
-    category: 'AI Systems',
-    tag: 'REFERENCE ARCHITECTURE · AI COPILOT',
-    title: 'Cited Support Triage & Ticket Routing Copilot',
+    id: 'b2b-portal',
+    category: 'Web Apps',
+    kind: 'blueprint',
+    tag: 'SAMPLE BLUEPRINT · WEB APP',
+    title: 'Client & Operations Portal Blueprint',
     summary:
-      'Grounded assistant blueprint that drafts cited replies from your help docs and routes edge cases to engineers.',
-    metricPrimary: 'Source-cited replies',
-    architecture: 'Claude + pgvector',
-    metricLatency: '5-week blueprint',
+      'Sample workspace architecture unifying client onboarding, role-based approvals, order tracking, and audit logs.',
+    metricPrimary: 'Role-isolated RLS',
+    architecture: 'React + Supabase',
+    metricLatency: '6–8 wk scope',
     clientContext:
-      'Lean product teams get bogged down answering repetitive onboarding and configuration questions across email and support queues.',
+      'Designed for growing B2B and service teams moving off scattered spreadsheets and email threads into one organized web portal.',
     highlights: [
-      'Vector search across release notes, SOPs, and resolved tickets',
-      'Strict citation guardrails preventing unverified answers',
-      'One-click escalation creating structured engineering tickets',
+      'Supabase Row-Level Security isolating every client workspace',
+      'Multi-step approval workflows with real-time status updates',
+      'Exportable activity logs and automated email notifications',
     ],
-    delivery: 'Typical timeline: 4–6 weeks · Claude + pgvector',
+    delivery: 'Sample blueprint · Typical build: 6–8 weeks',
+  },
+  {
+    id: 'ai-triage',
+    category: 'AI Systems',
+    kind: 'blueprint',
+    tag: 'SAMPLE BLUEPRINT · AI WORKFLOW',
+    title: 'Document Parsing & Triage AI Blueprint',
+    summary:
+      'Sample workflow connecting Gemini or Claude to PDFs, invoices, and customer messages with human approval.',
+    metricPrimary: 'Schema-validated',
+    architecture: 'Gemini / Claude + DB',
+    metricLatency: '4–6 wk scope',
+    clientContext:
+      'Designed for teams spending hours manually copying data from PDFs, forms, or support messages into spreadsheets and tools.',
+    highlights: [
+      'Structured JSON extraction with human review before saving',
+      'Source-grounded responses tied strictly to your documents',
+      'Clean webhook/API integration into your existing workflow',
+    ],
+    delivery: 'Sample blueprint · Typical build: 4–6 weeks',
   },
 ];
 
@@ -430,7 +434,7 @@ export const PRICING_TIERS: PricingTier[] = [
     name: 'Focused Sprint',
     cadence: '2–4 WEEKS',
     priceInr: '₹75,000+',
-    billingNote: 'Fixed scope · INR (excl. GST)',
+    billingNote: 'Fixed scope · INR',
     description:
       'Ideal for high-converting company websites, product launches, or focused workflow prototypes.',
     features: [
@@ -447,14 +451,14 @@ export const PRICING_TIERS: PricingTier[] = [
     name: 'Custom Product Build',
     cadence: '4–10 WEEKS',
     priceInr: '₹2,50,000+',
-    billingNote: 'Milestone-based · INR (excl. GST)',
+    billingNote: 'Milestone-based · INR',
     description:
       'End-to-end engineering for SaaS platforms, customer portals, Flutter apps, and AI workflows.',
     highlighted: true,
     badge: 'Most Popular',
     features: [
       'Full-stack architecture & Supabase/Postgres DB',
-      'Auth, role permissions, Razorpay/Stripe & AI flows',
+      'Auth, role permissions, payments & AI flows',
       'Weekly staging builds, QA checks & CI',
       '30-day post-launch warranty & clean handover',
     ],
@@ -466,11 +470,11 @@ export const PRICING_TIERS: PricingTier[] = [
     name: 'Dedicated Studio Partner',
     cadence: 'MONTHLY RETAINER',
     priceInr: '₹1,50,000/mo',
-    billingNote: 'Monthly · INR (excl. GST)',
+    billingNote: 'Monthly · INR',
     description:
       'Ongoing product engineering, new feature sprints, and AI integrations without full-time hiring overhead.',
     features: [
-      'Dedicated senior product engineering capacity',
+      'Dedicated product engineering capacity',
       'Async updates & weekly roadmap syncs',
       'Priority bug fixes, performance & infra care',
       'Pause or cancel anytime between cycles',
@@ -535,7 +539,7 @@ export const HOME_FAQS: FaqItem[] = [
   {
     question: 'How does EditoLabs scope and bill a custom project?',
     answer:
-      'We start with a 20-minute discovery call to map your goals and integrations. Within 48 hours you receive a fixed INR estimate and milestone plan. Projects are typically billed 40% at kickoff, 30% at staging beta, and 30% on final handover, with GST-compliant invoicing.',
+      'We start with a 20-minute discovery call to map your goals and integrations. Within 48 hours you receive a fixed INR estimate and milestone plan. Projects are typically billed 40% at kickoff, 30% at staging beta, and 30% on final handover under a clear written scope.',
   },
   {
     question: 'What types of websites and software do you build?',

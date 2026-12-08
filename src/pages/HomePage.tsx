@@ -264,7 +264,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                         <span>30% Launch</span>
                       </div>
                       <div className="font-mono-code mt-2 border-t border-white/10 pt-2 text-[10px] text-[#a8a8b0]">
-                        GST Invoices &middot; 30-Day Bug Warranty
+                        Written Scope &middot; 30-Day Bug Warranty
                       </div>
                     </div>
                   )}

@@ -49,10 +49,10 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
           </div>
           <div>
             <div className="font-mono-code text-[11px] font-medium tracking-[0.12em] text-[#ffb800] uppercase">
-              Invoicing &amp; IP
+              Agreement &amp; IP
             </div>
             <div className="mt-1 text-sm font-semibold text-white">
-              GST invoices &middot; 100% GitHub &amp; cloud ownership
+              Written scope &middot; 100% GitHub &amp; cloud ownership
             </div>
           </div>
         </div>

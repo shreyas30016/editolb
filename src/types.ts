@@ -83,7 +83,8 @@ export interface WorkflowDiagram {
 
 export interface CaseStudy {
   id: string;
-  category: 'Websites' | 'Web Apps' | 'AI Systems';
+  category: 'Mobile Apps' | 'Websites' | 'Web Apps' | 'AI Systems';
+  kind: 'shipped' | 'blueprint';
   tag: string;
   title: string;
   summary: string;
