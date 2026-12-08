@@ -1,73 +1,223 @@
-import { Instagram } from 'lucide-react';
-import { CONTACT_INFO, FOOTER_NAV_LINKS } from '../data/siteContent';
+import { STUDIO_CONTACT } from '../data/studioData';
+import type { AudienceMode, RoutePath } from '../types';
 import { Logo } from './Logo';
 
-export function Footer() {
+interface FooterProps {
+  audienceMode: AudienceMode;
+  onChangeAudience: (mode: AudienceMode) => void;
+  onNavigate: (path: RoutePath) => void;
+  onOpenLegal: (type: 'privacy' | 'terms') => void;
+}
+
+export function Footer({
+  audienceMode,
+  onChangeAudience,
+  onNavigate,
+  onOpenLegal,
+}: FooterProps) {
+  const tagline =
+    audienceMode === 'founders'
+      ? 'A custom engineering studio helping founders launch high-conviction products from zero to one.'
+      : 'A senior product engineering partner scaling architecture, AI workflows, and velocity for teams.';
+
+  const linkClass =
+    'text-[13px] text-[#a8a8b0] transition-colors hover:text-white cursor-pointer';
+
   return (
-    <footer className="border-t border-white/[0.07] bg-[#040405] pt-14 pb-10">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-          <div className="md:col-span-6">
-            <Logo />
-            <p className="mt-4 max-w-sm text-xs leading-relaxed text-zinc-400 sm:text-[13px]">
-              Independent software studio in Maharashtra, India building custom
-              websites, web apps, and internal tools for growing companies.
+    <footer className="border-t border-white/10 bg-[#050505] pt-16 pb-10">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          {/* Brand + Audience toggle */}
+          <div className="lg:col-span-5">
+            <Logo onClick={() => onNavigate('/')} />
+            <p className="mt-4 max-w-sm text-[14px] leading-relaxed text-[#a8a8b0]">
+              {tagline}
             </p>
+
+            <div
+              className="mt-6 inline-flex rounded-full border border-white/10 bg-[#0e0e10] p-1"
+              role="group"
+              aria-label="Audience mode"
+            >
+              <button
+                type="button"
+                onClick={() => onChangeAudience('founders')}
+                className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  audienceMode === 'founders'
+                    ? 'bg-white text-[#050505]'
+                    : 'text-[#a8a8b0] hover:text-white'
+                }`}
+              >
+                For Founders
+              </button>
+              <button
+                type="button"
+                onClick={() => onChangeAudience('teams')}
+                className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  audienceMode === 'teams'
+                    ? 'bg-white text-[#050505]'
+                    : 'text-[#a8a8b0] hover:text-white'
+                }`}
+              >
+                For Teams
+              </button>
+            </div>
           </div>
 
-          <div className="md:col-span-3">
-            <div className="text-[10px] font-semibold tracking-[0.14em] text-zinc-500 uppercase">
-              Navigation
-            </div>
-            <ul className="mt-4 space-y-2.5">
-              {FOOTER_NAV_LINKS.map((item) => (
-                <li key={item.label}>
-                  <a
-                    href={item.href}
-                    className="text-xs font-medium text-zinc-400 transition-colors hover:text-white"
+          {/* 3 Link columns */}
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
+            <div>
+              <div className="font-mono-code text-[11px] font-medium tracking-[0.14em] text-white/60 uppercase">
+                Capabilities
+              </div>
+              <ul className="mt-4 space-y-2.5">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/services')}
+                    className={linkClass}
                   >
-                    {item.label}
+                    Websites
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/services')}
+                    className={linkClass}
+                  >
+                    Custom Web Apps
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/services')}
+                    className={linkClass}
+                  >
+                    AI &amp; Automation
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/services')}
+                    className={linkClass}
+                  >
+                    UI/UX Systems
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <div className="font-mono-code text-[11px] font-medium tracking-[0.14em] text-white/60 uppercase">
+                Studio
+              </div>
+              <ul className="mt-4 space-y-2.5">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/workflow')}
+                    className={linkClass}
+                  >
+                    Workflow
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/work')}
+                    className={linkClass}
+                  >
+                    Selected Work
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/pricing')}
+                    className={linkClass}
+                  >
+                    Pricing
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/about')}
+                    className={linkClass}
+                  >
+                    About
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <div className="col-span-2 sm:col-span-1">
+              <div className="font-mono-code text-[11px] font-medium tracking-[0.14em] text-white/60 uppercase">
+                Connect
+              </div>
+              <ul className="mt-4 space-y-2.5">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/contact')}
+                    className={linkClass}
+                  >
+                    Start a Project
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onNavigate('/');
+                      window.setTimeout(() => {
+                        document
+                          .getElementById('home-faq')
+                          ?.scrollIntoView({ behavior: 'smooth' });
+                      }, 80);
+                    }}
+                    className={linkClass}
+                  >
+                    FAQ
+                  </button>
+                </li>
+                <li>
+                  <a
+                    href={`mailto:${STUDIO_CONTACT.email}`}
+                    className="font-mono-code block text-xs font-medium text-[#ffb800] transition-colors hover:text-[#fff3c4]"
+                  >
+                    {STUDIO_CONTACT.email}
                   </a>
                 </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="md:col-span-3">
-            <div className="text-[10px] font-semibold tracking-[0.14em] text-zinc-500 uppercase">
-              Contact
+                <li className="text-[13px] text-[#a8a8b0]">
+                  {STUDIO_CONTACT.location}
+                </li>
+              </ul>
             </div>
-            <ul className="mt-4 space-y-2.5 text-xs">
-              <li>
-                <a
-                  href={`mailto:${CONTACT_INFO.email}`}
-                  className="font-medium text-orange-400 transition-colors hover:text-orange-300"
-                >
-                  {CONTACT_INFO.email}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={CONTACT_INFO.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="EditoLabs on Instagram"
-                  className="inline-flex items-center gap-1.5 font-medium text-zinc-300 transition-colors hover:text-orange-300"
-                >
-                  <Instagram className="h-3.5 w-3.5 text-zinc-400" />
-                  <span>{CONTACT_INFO.instagramHandle}</span>
-                </a>
-              </li>
-              <li className="text-zinc-400">{CONTACT_INFO.location}</li>
-            </ul>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/[0.06] pt-6 text-[11px] text-zinc-500 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#a8a8b0] sm:flex-row sm:items-center">
           <span>&copy; 2026 EditoLabs. All rights reserved.</span>
-          <span className="text-xs text-zinc-600">
-            Maharashtra, India
-          </span>
+          <div className="flex items-center gap-6">
+            <button
+              type="button"
+              onClick={() => onOpenLegal('privacy')}
+              className="cursor-pointer transition-colors hover:text-white"
+            >
+              Privacy
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenLegal('terms')}
+              className="cursor-pointer transition-colors hover:text-white"
+            >
+              Terms
+            </button>
+          </div>
         </div>
       </div>
     </footer>

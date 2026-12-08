@@ -413,12 +413,12 @@ export function HeroScene3D() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none hidden lg:block lg:absolute lg:inset-y-0 lg:right-0 lg:left-auto lg:z-0 lg:w-[54%]"
+      className="pointer-events-none hidden h-full w-full lg:block"
       style={{
         maskImage:
-          'radial-gradient(ellipse 78% 80% at 54% 50%, black 52%, transparent 100%)',
+          'radial-gradient(ellipse 84% 84% at 50% 50%, black 58%, transparent 100%)',
         WebkitMaskImage:
-          'radial-gradient(ellipse 78% 80% at 54% 50%, black 52%, transparent 100%)',
+          'radial-gradient(ellipse 84% 84% at 50% 50%, black 58%, transparent 100%)',
       }}
     />
   );

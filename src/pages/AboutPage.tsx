@@ -1,0 +1,88 @@
+import { ArrowUpRight } from 'lucide-react';
+import { EditoMark } from '../components/Logo';
+import { STUDIO_CONTACT, STUDIO_PRINCIPLES } from '../data/studioData';
+import type { RoutePath } from '../types';
+
+interface AboutPageProps {
+  onNavigate: (path: RoutePath) => void;
+}
+
+export function AboutPage({ onNavigate }: AboutPageProps) {
+  return (
+    <div className="relative overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="solar-aurora-top pointer-events-none absolute inset-x-0 top-0 h-96"
+      />
+
+      <section className="relative mx-auto max-w-7xl px-5 pt-14 pb-20 sm:px-6 lg:px-8 lg:pt-20">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7">
+            <span className="font-mono-code text-xs font-medium tracking-[0.14em] text-[#ffb800] uppercase">
+              Studio Story
+            </span>
+            <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+              A small, senior team obsessed with craft.
+            </h1>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#a8a8b0] sm:text-lg">
+              EditoLabs is an independent product engineering studio based in{' '}
+              <span className="text-white">{STUDIO_CONTACT.location}</span>.
+              Instead of passing client work through account managers or
+              rotating contractors, the engineers architecting your database,
+              UI, and AI workflows are the same builders shipping weekly
+              releases.
+            </p>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#a8a8b0]">
+              Our core stack pairs React, TypeScript, and Flutter with Supabase
+              and grounded Gemini/Claude integrations—giving founders and
+              operations teams clean, maintainable software they own outright.
+            </p>
+
+            <div className="mt-8">
+              <button
+                type="button"
+                onClick={() => onNavigate('/contact')}
+                className="btn-brand-gradient inline-flex cursor-pointer items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold"
+              >
+                <span>Work with us</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="relative flex aspect-square max-w-md items-center justify-center rounded-3xl border border-white/10 bg-[#0e0e10] p-10 mx-auto">
+              <div className="flex h-52 w-52 items-center justify-center rounded-full border border-white/10 bg-[#050505]/80 shadow-[0_0_60px_-12px_rgba(255,140,0,0.45)]">
+                <EditoMark className="edito-glow-lg h-28 w-28" />
+              </div>
+              <div className="font-mono-code absolute bottom-6 text-xs text-[#a8a8b0]">
+                {STUDIO_CONTACT.location} &middot; Independent Studio
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-20">
+          <span className="font-mono-code text-xs font-medium tracking-[0.14em] text-[#ffb800] uppercase">
+            Principles
+          </span>
+          <h2 className="mt-2 text-3xl font-bold text-white">How we operate</h2>
+
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {STUDIO_PRINCIPLES.map((item) => (
+              <article
+                key={item.title}
+                className="rounded-2xl border border-white/10 bg-[#0e0e10] p-6"
+              >
+                <h3 className="text-lg font-bold text-white">{item.title}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#a8a8b0]">
+                  {item.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

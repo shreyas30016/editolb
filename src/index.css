@@ -1,31 +1,113 @@
 @import "tailwindcss";
 
+@theme {
+  --color-obsidian: #050505;
+  --color-on-primary: #050505;
+  --color-surface-container: #0e0e10;
+  --color-surface-container-high: #161619;
+  --color-pure-white: #ffffff;
+  --color-on-surface-variant: #a8a8b0;
+  --color-white-gold: #fff3c4;
+  --color-luminous-gold: #ffb800;
+  --color-ember-orange: #ff5500;
+  --color-ember-crimson: #c82800;
+
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, monospace;
+}
+
 @layer base {
   :root {
     color-scheme: dark;
   }
 
   html {
-    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #050506;
-    color: #f4f4f5;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background-color: #050505;
+    color: #ffffff;
   }
 
-  h1, h2, h3, h4, .font-display {
-    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  .font-mono-code {
+    font-family: "Source Code Pro", ui-monospace, SFMono-Regular, monospace;
   }
 }
 
-/* Warm amber-orange gradient button */
+/* Solar Aurora ambient glows matching AI Studio design */
+.solar-aurora-hero {
+  background:
+    radial-gradient(
+      ellipse 52% 58% at 14% 18%,
+      rgba(255, 243, 196, 0.08) 0%,
+      rgba(255, 184, 0, 0.14) 28%,
+      rgba(255, 85, 0, 0.08) 54%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 56% 64% at 84% 66%,
+      rgba(255, 85, 0, 0.22) 0%,
+      rgba(200, 40, 0, 0.14) 36%,
+      rgba(255, 184, 0, 0.06) 62%,
+      transparent 82%
+    );
+}
+
+.solar-aurora-top {
+  background: radial-gradient(
+    ellipse 62% 54% at 50% 0%,
+    rgba(255, 243, 196, 0.08) 0%,
+    rgba(255, 184, 0, 0.12) 32%,
+    rgba(255, 85, 0, 0.08) 60%,
+    transparent 85%
+  );
+}
+
+.solar-aurora-orbit {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 184, 0, 0.14) 0%,
+    rgba(255, 85, 0, 0.08) 40%,
+    transparent 74%
+  );
+}
+
+.solar-aurora-contact {
+  background: radial-gradient(
+    ellipse 58% 60% at 78% 35%,
+    rgba(255, 184, 0, 0.12) 0%,
+    rgba(255, 85, 0, 0.12) 38%,
+    transparent 78%
+  );
+}
+
+.solar-aurora-cta {
+  background: radial-gradient(
+    ellipse 68% 72% at 50% 100%,
+    rgba(255, 184, 0, 0.18) 0%,
+    rgba(255, 85, 0, 0.14) 42%,
+    transparent 78%
+  );
+}
+
+.edito-glow {
+  filter: drop-shadow(0 0 14px rgba(255, 140, 0, 0.38));
+}
+
+.edito-glow-lg {
+  filter: drop-shadow(0 0 18px rgba(255, 140, 0, 0.45));
+}
+
+/* Brand gradient CTA pill */
 .btn-brand-gradient {
-  background: linear-gradient(90deg, #f59e0b 0%, #f97316 55%, #ea580c 100%);
-  box-shadow: 0 0 24px -4px rgba(249, 115, 22, 0.45);
-  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+  background: linear-gradient(90deg, #ffb800 0%, #ff5500 100%);
+  color: #050505;
+  box-shadow: 0 0 26px -4px rgba(255, 85, 0, 0.45);
+  transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
 }
 
 .btn-brand-gradient:hover {
   filter: brightness(1.07);
-  box-shadow: 0 0 32px -2px rgba(249, 115, 22, 0.65);
+  box-shadow: 0 0 34px -2px rgba(255, 184, 0, 0.55);
   transform: translateY(-1px);
 }
 
@@ -33,66 +115,70 @@
   transform: translateY(0);
 }
 
-/* Subtle card surface */
-.card-obsidian {
-  background-color: #0b0b0d;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
-}
-
-.card-obsidian:hover {
-  border-color: rgba(249, 115, 22, 0.28);
-}
-
-/* Hero warm ambient right-side glow (desktop) */
-.hero-ambient-glow {
-  background: radial-gradient(
-    ellipse 58% 62% at 72% 48%,
-    rgba(249, 115, 22, 0.22) 0%,
-    rgba(217, 119, 6, 0.11) 36%,
-    rgba(120, 53, 15, 0.04) 62%,
-    transparent 82%
-  );
-}
-
-/* Mobile aurora ribbon matching EditoLabs amber/orange/obsidian palette */
-@keyframes mobileAuroraFlow {
+/* Mobile hero animated gradient backdrop */
+@keyframes mobileOrbFloatA {
   0%, 100% {
-    transform: translate3d(-6%, -3%, 0) rotate(-8deg) scale(1);
-    opacity: 0.72;
+    transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(8%, 5%, 0) rotate(-3deg) scale(1.08);
-    opacity: 1;
+    transform: translate3d(-12%, 10%, 0) scale(1.12);
   }
 }
 
-.mobile-aurora-ribbon {
+@keyframes mobileOrbFloatB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(14%, -10%, 0) scale(1.15);
+  }
+}
+
+@keyframes mobileRibbonSweep {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.mobile-gradient-orb-a {
   background: radial-gradient(
-    ellipse 62% 48% at 68% 36%,
-    rgba(249, 115, 22, 0.2) 0%,
-    rgba(245, 158, 11, 0.09) 42%,
+    circle,
+    rgba(255, 85, 0, 0.34) 0%,
+    rgba(200, 40, 0, 0.14) 45%,
     transparent 74%
   );
-  filter: blur(22px);
-  animation: mobileAuroraFlow 7s ease-in-out infinite;
+  animation: mobileOrbFloatA 9s ease-in-out infinite;
+}
+
+.mobile-gradient-orb-b {
+  background: radial-gradient(
+    circle,
+    rgba(255, 184, 0, 0.24) 0%,
+    rgba(255, 140, 0, 0.1) 48%,
+    transparent 74%
+  );
+  animation: mobileOrbFloatB 11s ease-in-out infinite;
+}
+
+.mobile-gradient-sweep {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 184, 0, 0.08) 0%,
+    rgba(255, 85, 0, 0.16) 35%,
+    rgba(5, 5, 5, 0) 65%,
+    rgba(200, 40, 0, 0.12) 100%
+  );
+  background-size: 220% 220%;
+  animation: mobileRibbonSweep 10s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mobile-aurora-ribbon {
+  .mobile-gradient-orb-a,
+  .mobile-gradient-orb-b,
+  .mobile-gradient-sweep {
     animation: none;
   }
-}
-
-/* Contact form warm ambient bottom-right glow */
-.contact-form-surface {
-  background:
-    radial-gradient(
-      circle at 85% 95%,
-      rgba(234, 88, 12, 0.16) 0%,
-      rgba(180, 83, 9, 0.06) 45%,
-      transparent 75%
-    ),
-    #0e0e11;
-  border: 1px solid rgba(255, 255, 255, 0.09);
 }
