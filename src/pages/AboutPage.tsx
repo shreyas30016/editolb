@@ -26,20 +26,19 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               Studio Story
             </span>
             <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-              A small, senior team obsessed with craft.
+              Direct engineering, built for you to own.
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#a8a8b0] sm:text-lg">
-              EditoLabs is an independent product engineering studio based in{' '}
+              EditoLabs is an independent software engineering studio in{' '}
               <span className="text-white">{STUDIO_CONTACT.location}</span>.
-              Instead of passing client work through account managers or
-              rotating contractors, the engineers architecting your database,
-              UI, and AI workflows are the same builders shipping weekly
-              releases.
+              Instead of passing your project through sales layers or rotating
+              freelancers, you work directly with the engineers architecting
+              your database, UI, and deployments each week.
             </p>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#a8a8b0]">
-              Our core stack pairs React, TypeScript, and Flutter with Supabase
-              and grounded Gemini/Claude integrations—giving founders and
-              operations teams clean, maintainable software they own outright.
+              We build on proven foundations—React, TypeScript, Flutter,
+              Supabase, and grounded Gemini/Claude integrations—committed directly
+              into your GitHub repository with a 30-day post-launch warranty.
             </p>
 
             <div className="mt-8">

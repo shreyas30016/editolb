@@ -257,12 +257,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   {card.hasDiagram && (
                     <div className="mb-5 rounded-xl border border-white/10 bg-[#050505] p-3.5">
                       <div className="font-mono-code flex items-center justify-between text-[11px] text-[#ffb800]">
-                        <span>Edge UI</span>
+                        <span>40% Kickoff</span>
                         <span>&rarr;</span>
-                        <span>API Core</span>
+                        <span>30% Beta</span>
+                        <span>&rarr;</span>
+                        <span>30% Launch</span>
                       </div>
                       <div className="font-mono-code mt-2 border-t border-white/10 pt-2 text-[10px] text-[#a8a8b0]">
-                        Postgres &middot; Vector &middot; LLM
+                        GST Invoices &middot; 30-Day Bug Warranty
                       </div>
                     </div>
                   )}

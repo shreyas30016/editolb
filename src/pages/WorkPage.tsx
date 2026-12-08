@@ -35,14 +35,15 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
       <section className="relative mx-auto max-w-7xl px-5 pt-14 pb-20 sm:px-6 lg:px-8 lg:pt-20">
         <div className="max-w-2xl">
           <span className="font-mono-code text-xs font-medium tracking-[0.14em] text-[#ffb800] uppercase">
-            Selected Work
+            Reference Architectures
           </span>
           <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-            Systems built and shipped.
+            How we architect &amp; ship systems.
           </h1>
           <p className="mt-4 text-base leading-relaxed text-[#a8a8b0] sm:text-lg">
-            Click any case brief below to inspect the problem context,
-            architecture choices, and production metrics.
+            Explore our reference system blueprints across websites, SaaS
+            portals, and AI pipelines. Click any card to inspect the technical
+            architecture and typical sprint scope.
           </p>
         </div>
 
@@ -177,7 +178,7 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
                 </div>
                 <div className="rounded-xl border border-white/10 bg-[#050505] p-3.5">
                   <div className="font-mono-code text-[10px] tracking-[0.12em] text-[#a8a8b0] uppercase">
-                    Performance
+                    Key Guarantee
                   </div>
                   <div className="mt-1 text-sm font-semibold text-emerald-400">
                     {activeStudy.metricPrimary} &middot;{' '}

@@ -77,7 +77,7 @@ export function ContactPage({ initialType, initialBudget }: ContactPageProps) {
     if (!accessKey) {
       setStatus('error');
       setErrorMessage(
-        'Form delivery key is not configured in this environment. Send via email client or copy your brief below.'
+        'Instant web submission is currently unavailable. Click below to open your brief in your email client or copy it in one click.'
       );
       return;
     }
@@ -174,7 +174,9 @@ export function ContactPage({ initialType, initialBudget }: ContactPageProps) {
               </h1>
               <p className="mt-4 text-base leading-relaxed text-[#a8a8b0]">
                 No sales reps or middle layers. Your brief goes straight to the
-                engineers who will architect and build your product.
+                engineers who will architect and build your product. Prefer a
+                quick 20-minute call? Share your preferred time window in the
+                brief.
               </p>
 
               <div className="mt-9 space-y-5 border-t border-white/10 pt-8">

@@ -37,9 +37,9 @@ export const ORBITAL_STAGES: OrbitalStage[] = [
     timeline: 'Week 1–2',
     title: 'Architecture & Flow Brief',
     milestones: [
-      { label: 'Technical Spec', status: 'Verified' },
+      { label: 'Technical Spec', status: 'Signed Off' },
       { label: 'UI Design System', status: 'Approved' },
-      { label: 'Production Deploy', status: 'In Queue' },
+      { label: 'Sprint Schedule', status: 'Locked' },
     ],
   },
   {
@@ -71,11 +71,11 @@ export const ORBITAL_STAGES: OrbitalStage[] = [
     verb: 'Tests.',
     stageCode: 'STAGE 04 · TESTS',
     timeline: 'Week 6–7',
-    title: 'Automated QA & Verification',
+    title: 'QA & Security Verification',
     milestones: [
-      { label: 'E2E Test Suite', status: 'Passing' },
-      { label: 'Security Audit', status: 'Verified' },
-      { label: 'Load Benchmark', status: 'Running' },
+      { label: 'Viewport & Flow QA', status: 'Passing' },
+      { label: 'Auth & Permissions', status: 'Verified' },
+      { label: 'Performance Check', status: 'Verified' },
     ],
   },
   {
@@ -85,30 +85,34 @@ export const ORBITAL_STAGES: OrbitalStage[] = [
     timeline: 'Launch Week',
     title: 'Launch & Clean Handover',
     milestones: [
-      { label: 'Edge Production', status: 'Deployed' },
-      { label: 'Repo & IP Transfer', status: 'Complete' },
-      { label: 'Uptime Telemetry', status: '99.98% SLA' },
+      { label: 'Cloud Deployment', status: 'Live' },
+      { label: 'Repo & IP Transfer', status: '100% Yours' },
+      { label: 'Bug Warranty', status: '30 Days Free' },
     ],
   },
 ];
 
 export const VALUE_CARDS: ValueCardItem[] = [
   {
-    title: 'Every decision has a reason.',
-    description: 'Clear architecture, trade-offs, and scope.',
+    title: 'Clear scope before code.',
+    description:
+      'Every feature, milestone, and trade-off is agreed on upfront—no surprise invoices.',
     hasDiagram: true,
   },
   {
-    title: 'Tailored to your workflow.',
-    description: 'Built around how your team actually operates.',
+    title: 'Built around your workflow.',
+    description:
+      'Custom UI and data models tailored to how your team and customers actually operate.',
   },
   {
-    title: 'Every milestone, visible.',
-    description: 'Weekly working builds with transparent progress.',
+    title: 'Weekly working previews.',
+    description:
+      'You test live staging URLs every week instead of waiting months for a final reveal.',
   },
   {
-    title: 'Built to scale cleanly.',
-    description: 'Maintainable codebases ready for growth.',
+    title: 'Full ownership & warranty.',
+    description:
+      '100% source code in your GitHub plus 30 days of free post-launch stabilization.',
   },
 ];
 
@@ -116,33 +120,33 @@ export const HOME_FEATURE_TABS: FeatureTabItem[] = [
   {
     id: 'ai-workflows',
     label: 'AI Workflows',
-    eyebrow: 'INTELLIGENT SYSTEMS',
+    eyebrow: 'PRACTICAL AUTOMATION',
     title: 'Grounded LLM & Document Pipelines',
     description:
-      'Connect Gemini or Claude to your internal docs, invoices, and support queues with typed validation and zero guesswork.',
-    metric: '99.2% extraction precision',
+      'Connect Gemini or Claude to your internal docs, invoices, and support queues with structured validation and human review.',
+    metric: 'Schema-validated outputs',
     ctaLabel: 'Explore AI services',
     ctaPath: '/services',
   },
   {
     id: 'case-studies',
-    label: 'Case Studies',
-    eyebrow: 'SHIPPED SYSTEMS',
-    title: 'Selected Client Architecture',
+    label: 'Architecture Blueprints',
+    eyebrow: 'REFERENCE SYSTEMS',
+    title: 'How We Architect Real Products',
     description:
-      'Inspect real web apps, launch websites, and automated back-office workflows engineered from brief to production.',
-    metric: '4 production case studies',
-    ctaLabel: 'View selected work',
+      'Inspect our reference system blueprints across AI document pipelines, multi-tenant SaaS portals, and launch sites.',
+    metric: '4 reference architectures',
+    ctaLabel: 'View work & blueprints',
     ctaPath: '/work',
   },
   {
     id: 'engagement-tiers',
-    label: 'Engagement Tiers',
-    eyebrow: 'INR PRICING MODELS',
+    label: 'INR Pricing',
+    eyebrow: 'TRANSPARENT BILLING',
     title: 'Fixed Sprints & Studio Retainers',
     description:
-      'Start with a ₹75,000+ focused sprint or a ₹2,50,000+ custom product build with weekly staging links and clear milestones.',
-    metric: '100% client code ownership',
+      'Start with a ₹75,000+ focused sprint or a ₹2,50,000+ custom product build with 40/30/30 milestone billing and GST invoicing.',
+    metric: '30-day warranty included',
     ctaLabel: 'Compare pricing tiers',
     ctaPath: '/pricing',
   },
@@ -160,7 +164,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
       'Custom responsive design & interactive motion',
       'Technical SEO, metadata & Core Web Vitals optimization',
       'Headless CMS so your team edits pages freely',
-      'Analytics, lead capture & CRM webhook setup',
+      'Analytics, lead capture & email/CRM webhook setup',
     ],
     timeline: '2–4 weeks typical launch',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
@@ -175,7 +179,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     deliverables: [
       'Typed database schema & role-based permissions',
       'Real-time dashboards, portals & booking flows',
-      'Razorpay / Stripe subscriptions & invoice billing',
+      'Razorpay / Stripe subscriptions & GST invoice billing',
       'Cross-platform mobile/desktop clients via Flutter',
     ],
     timeline: '4–10 weeks typical build',
@@ -229,12 +233,12 @@ export const SERVICE_MODULES: ServiceModule[] = [
   },
   {
     id: 'observability',
-    label: 'Observability & Edge SLA',
+    label: 'Observability & Edge Deploys',
     title: 'Telemetry, Alerts & Zero-Downtime Deploys',
     summary:
       'Automated CI typechecks, error tracking, and edge caching so production releases stay fast and predictable.',
     includes:
-      'Includes: GitHub Actions CI, Sentry error alerts, uptime checks, and staging preview URLs.',
+      'Includes: GitHub Actions CI, error alerts, uptime checks, and staging preview URLs.',
   },
 ];
 
@@ -276,7 +280,7 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
     title: 'Launch & Handover',
     timeline: 'Launch Week',
     summary:
-      'Production deployment on your cloud accounts with full documentation, repo ownership, and post-launch support.',
+      'Production deployment on your cloud accounts with documentation, repo ownership, and 30 days of free post-launch support.',
     deliverable: 'Production release, runbook & 100% IP transfer',
   },
 ];
@@ -287,7 +291,7 @@ export const WEEKLY_CADENCE: WeeklyCadenceItem[] = [
     badge: 'ALIGN',
     title: 'Sprint Plan & Priorities',
     description:
-      'We confirm the week’s tickets, resolve blockers asynchronously, and lock Friday’s demo targets.',
+      'We confirm the week’s tickets, resolve blockers over Slack/WhatsApp, and lock Friday’s demo targets.',
   },
   {
     day: 'WEDNESDAY',
@@ -326,7 +330,7 @@ export const WORKFLOW_DIAGRAMS: WorkflowDiagram[] = [
       '03 · Typed LLM Schema',
       '04 · Human Approval',
     ],
-    note: 'Gemini and Claude outputs are constrained to strict JSON schemas with source citations and confidence thresholds.',
+    note: 'Gemini and Claude outputs are constrained to strict JSON schemas with source citations and human-in-the-loop review.',
   },
   {
     id: 'erp-sync',
@@ -343,80 +347,80 @@ export const WORKFLOW_DIAGRAMS: WorkflowDiagram[] = [
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
-    id: 'vektorops',
+    id: 'freight-reconciliation',
     category: 'AI Systems',
-    tag: 'AI DOCUMENT PIPELINE',
-    title: 'VektorOps — AI Freight Reconciliation',
+    tag: 'REFERENCE ARCHITECTURE · AI PIPELINE',
+    title: 'Automated Freight & Invoice Reconciliation',
     summary:
-      'Automated invoice, LR, and POD matching pipeline that flags rate discrepancies before payout.',
-    metricPrimary: '99.2% Accuracy',
+      'Blueprint for matching carrier invoices, LR slips, and POD PDFs against contracted rate cards before payout.',
+    metricPrimary: 'Human-in-the-loop QA',
     architecture: 'PDF → Vector → ERP',
-    metricLatency: '1.4s avg',
+    metricLatency: '6-week blueprint',
     clientContext:
-      'Regional logistics operators were reconciling hundreds of multi-page carrier PDFs against rate cards in spreadsheets every week.',
+      'Logistics and distribution teams often spend hours each week reconciling multi-page carrier PDFs against rate sheets in spreadsheets.',
     highlights: [
-      'OCR + Gemini structured extraction with line-item confidence scores',
-      'Side-by-side discrepancy reviewer for finance approvals',
-      'One-click export into existing accounting ledgers',
+      'OCR + Gemini structured extraction with line-item confidence flags',
+      'Side-by-side discrepancy reviewer for finance sign-off',
+      'Clean CSV / webhook export into existing accounting ledgers',
     ],
-    delivery: '6 weeks · Full-stack + AI pipeline',
+    delivery: 'Typical timeline: 5–6 weeks · Full-stack + AI',
   },
   {
-    id: 'kinetix',
+    id: 'b2b-portal',
     category: 'Web Apps',
-    tag: 'SAAS PORTAL',
-    title: 'Kinetix — B2B Treasury Workspace',
+    tag: 'REFERENCE ARCHITECTURE · SAAS PORTAL',
+    title: 'Multi-Tenant B2B Operations & Treasury Portal',
     summary:
-      'Multi-tenant client workspace unifying approvals, payout schedules, and role-based audit trails.',
-    metricPrimary: '3.2x Faster Onboarding',
-    architecture: 'Multi-Tenant RBAC',
-    metricLatency: '14k MAU',
+      'Workspace blueprint unifying client onboarding, maker-checker approvals, payout schedules, and audit trails.',
+    metricPrimary: 'Role-isolated RLS',
+    architecture: 'React + Supabase',
+    metricLatency: '8-week blueprint',
     clientContext:
-      'Growing finance teams needed a unified portal replacing scattered email approvals and manual CSV status updates.',
+      'Growing B2B service teams outgrow email approvals and shared spreadsheets when managing dozens of client accounts.',
     highlights: [
-      'Supabase Row-Level Security isolating every organization cleanly',
+      'Supabase Row-Level Security isolating every client workspace',
       'Multi-step maker-checker approval workflows with real-time updates',
-      'Exportable compliance logs and instant Slack/email alerts',
+      'Exportable compliance logs and automated email notifications',
     ],
-    delivery: '8 weeks · React + Supabase',
+    delivery: 'Typical timeline: 6–8 weeks · React + Supabase',
   },
   {
-    id: 'helios',
+    id: 'launch-site',
     category: 'Websites',
-    tag: 'LAUNCH WEBSITE',
-    title: 'Helios Grid — Series A Product Launch',
+    tag: 'REFERENCE ARCHITECTURE · LAUNCH SITE',
+    title: 'High-Speed SaaS & Company Launch Website',
     summary:
-      'High-speed marketing website with interactive architecture demos built for an energy-tech launch.',
-    metricPrimary: '+44% Demo Signups',
-    architecture: 'Edge Static + Interactive',
-    metricLatency: '99 Lighthouse',
+      'Marketing site architecture combining crisp interactive product storytelling, CMS editing, and fast page loads.',
+    metricPrimary: 'SEO & CMS Ready',
+    architecture: 'Edge Static + CMS',
+    metricLatency: '3-week blueprint',
     clientContext:
-      'Needed a sharp, fast product site ahead of their funding announcement that non-engineers could update in minutes.',
+      'Founders preparing for a product launch or enterprise outreach need a fast site their team can edit without filing dev tickets.',
     highlights: [
-      'Interactive product walkthrough sections at 60fps across devices',
-      'Headless CMS collections for changelog, docs, and case briefs',
-      'Instant CRM lead routing with zero layout shift',
+      'Responsive 60fps interactions tested across desktop and mobile',
+      'Structured CMS collections for updates, docs, and landing pages',
+      'Direct Web3Forms / CRM lead capture with spam protection',
     ],
-    delivery: '3 weeks · React + CMS',
+    delivery: 'Typical timeline: 2–4 weeks · React + CMS',
   },
   {
-    id: 'sable',
+    id: 'support-triage',
     category: 'AI Systems',
-    tag: 'AI COPILOT',
-    title: 'Sable Desk — Support Triage Assistant',
+    tag: 'REFERENCE ARCHITECTURE · AI COPILOT',
+    title: 'Cited Support Triage & Ticket Routing Copilot',
     summary:
-      'Cited knowledge assistant drafting accurate replies and routing complex tickets straight to engineering.',
-    metricPrimary: '72% Auto-Resolved',
-    architecture: 'Cited Knowledge RAG',
-    metricLatency: '< 900ms',
+      'Grounded assistant blueprint that drafts cited replies from your help docs and routes edge cases to engineers.',
+    metricPrimary: 'Source-cited replies',
+    architecture: 'Claude + pgvector',
+    metricLatency: '5-week blueprint',
     clientContext:
-      'Support teams were buried in repetitive onboarding and API configuration tickets across email and chat.',
+      'Lean product teams get bogged down answering repetitive onboarding and configuration questions across email and support queues.',
     highlights: [
-      'Vector search across release notes, help docs, and past resolutions',
+      'Vector search across release notes, SOPs, and resolved tickets',
       'Strict citation guardrails preventing unverified answers',
-      'One-click escalation creating pre-filled engineering briefs',
+      'One-click escalation creating structured engineering tickets',
     ],
-    delivery: '5 weeks · Claude + pgvector',
+    delivery: 'Typical timeline: 4–6 weeks · Claude + pgvector',
   },
 ];
 
@@ -433,7 +437,7 @@ export const PRICING_TIERS: PricingTier[] = [
       'Responsive UI & custom frontend engineering',
       'CMS, analytics & lead-capture integration',
       'Weekly preview links & launch QA',
-      '100% source code & repo ownership',
+      '100% source code & 30-day bug warranty',
     ],
     ctaLabel: 'Scope a sprint',
     prefillType: 'Website',
@@ -451,8 +455,8 @@ export const PRICING_TIERS: PricingTier[] = [
     features: [
       'Full-stack architecture & Supabase/Postgres DB',
       'Auth, role permissions, Razorpay/Stripe & AI flows',
-      'Weekly staging builds, E2E testing & CI',
-      'Production deployment & clean team handover',
+      'Weekly staging builds, QA checks & CI',
+      '30-day post-launch warranty & clean handover',
     ],
     ctaLabel: 'Start a project',
     prefillType: 'Web App',
@@ -467,7 +471,7 @@ export const PRICING_TIERS: PricingTier[] = [
       'Ongoing product engineering, new feature sprints, and AI integrations without full-time hiring overhead.',
     features: [
       'Dedicated senior product engineering capacity',
-      'Async daily updates & weekly roadmap syncs',
+      'Async updates & weekly roadmap syncs',
       'Priority bug fixes, performance & infra care',
       'Pause or cancel anytime between cycles',
     ],
@@ -493,7 +497,13 @@ export const PRICING_COMPARISON: ComparisonRow[] = [
     feature: 'AI & LLM Workflows',
     sprint: 'Optional Add-on',
     custom: 'Included (Scoped)',
-    retainer: 'Unlimited Sprints',
+    retainer: 'Continuous Sprints',
+  },
+  {
+    feature: 'Post-Launch Warranty',
+    sprint: '30 Days Free Fixes',
+    custom: '30 Days Free Fixes',
+    retainer: 'Ongoing Support',
   },
   {
     feature: 'Source Code & IP',
@@ -512,20 +522,20 @@ export const STUDIO_PRINCIPLES = [
   {
     title: 'Direct builder communication',
     description:
-      'No account-manager middlemen. The engineers designing your architecture are the same ones writing and shipping the code.',
+      'No account-manager middlemen. You talk directly with the engineers designing your database, UI, and deployments.',
   },
   {
-    title: 'Production-grade by default',
+    title: 'Full ownership & 30-day warranty',
     description:
-      'Clean TypeScript, React, Flutter, and Supabase foundations committed directly to your GitHub with zero vendor lock-in.',
+      'Clean TypeScript, React, Flutter, and Supabase code committed directly to your GitHub—plus 30 days of free post-launch bug support.',
   },
 ];
 
 export const HOME_FAQS: FaqItem[] = [
   {
-    question: 'How does EditoLabs scope a custom project?',
+    question: 'How does EditoLabs scope and bill a custom project?',
     answer:
-      'We start with a focused discovery call to map your business goals, user flows, and integrations. Within 48 hours, you receive a clear milestone breakdown, fixed INR estimate, and realistic timeline before any code is written.',
+      'We start with a 20-minute discovery call to map your goals and integrations. Within 48 hours you receive a fixed INR estimate and milestone plan. Projects are typically billed 40% at kickoff, 30% at staging beta, and 30% on final handover, with GST-compliant invoicing.',
   },
   {
     question: 'What types of websites and software do you build?',
@@ -538,9 +548,9 @@ export const HOME_FAQS: FaqItem[] = [
       'Focused website sprints typically launch in 2–4 weeks. Custom web apps, portals, and AI-enabled MVPs usually take 4–10 weeks, delivered in weekly testable staging builds.',
   },
   {
-    question: 'Do we own the source code and IP?',
+    question: 'Do we own the source code and accounts?',
     answer:
-      'Yes—100%. All code is committed directly into your GitHub organization and deployed on your cloud, Supabase, and domain accounts from day one.',
+      'Yes—100%. All code is committed directly into your GitHub organization and deployed on your own Supabase, Vercel, or cloud accounts from day one.',
   },
   {
     question: 'Can you integrate AI into our existing product?',
@@ -548,8 +558,8 @@ export const HOME_FAQS: FaqItem[] = [
       'Yes. We plug Gemini or Claude workflows (document parsing, grounded RAG search, triage, and automated drafting) cleanly into your current APIs and databases with strict schema validation.',
   },
   {
-    question: 'What happens after launch?',
+    question: 'What support is included after launch?',
     answer:
-      'Every project includes a clean handover with documentation and post-launch stabilization support. Teams that want continuous feature velocity can move onto a flexible monthly studio retainer.',
+      'Every sprint and custom build includes 30 days of free post-launch bug fixes and stabilization support. Teams that want ongoing feature velocity can continue on a flexible monthly studio retainer.',
   },
 ];

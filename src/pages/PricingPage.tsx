@@ -23,9 +23,38 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
             Transparent scope. Predictable delivery.
           </h1>
           <p className="mt-4 text-base leading-relaxed text-[#a8a8b0] sm:text-lg">
-            All engagements are priced in Indian Rupees (INR), structured around
-            fixed milestones, and include 100% client code ownership.
+            All engagements are priced in Indian Rupees (INR), billed in clear
+            milestones, and include 100% client code ownership plus a 30-day
+            post-launch bug warranty.
           </p>
+        </div>
+
+        {/* Billing, Warranty & GST Terms Strip */}
+        <div className="mt-10 grid grid-cols-1 gap-4 rounded-2xl border border-white/10 bg-[#0e0e10]/80 p-5 sm:grid-cols-3 sm:p-6">
+          <div>
+            <div className="font-mono-code text-[11px] font-medium tracking-[0.12em] text-[#ffb800] uppercase">
+              Milestone Billing
+            </div>
+            <div className="mt-1 text-sm font-semibold text-white">
+              40% Kickoff &middot; 30% Beta &middot; 30% Handover
+            </div>
+          </div>
+          <div>
+            <div className="font-mono-code text-[11px] font-medium tracking-[0.12em] text-[#ffb800] uppercase">
+              Post-Launch Support
+            </div>
+            <div className="mt-1 text-sm font-semibold text-white">
+              30-day free bug-fix &amp; stabilization warranty
+            </div>
+          </div>
+          <div>
+            <div className="font-mono-code text-[11px] font-medium tracking-[0.12em] text-[#ffb800] uppercase">
+              Invoicing &amp; IP
+            </div>
+            <div className="mt-1 text-sm font-semibold text-white">
+              GST invoices &middot; 100% GitHub &amp; cloud ownership
+            </div>
+          </div>
         </div>
 
         {/* 3-Column Tier Cards */}
