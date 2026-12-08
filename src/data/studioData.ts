@@ -167,7 +167,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
       'Analytics, lead capture & email/CRM webhook setup',
     ],
     timeline: 'From 1 week · Depends on complexity',
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
+    stack: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Custom Stack'],
   },
   {
     number: '02',
@@ -183,7 +183,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
       'Cross-platform mobile/desktop clients via Flutter',
     ],
     timeline: '2–5 weeks · Depends on complexity',
-    stack: ['React', 'Flutter', 'Supabase', 'PostgreSQL'],
+    stack: ['React', 'Node.js', 'Flutter', 'Supabase', 'PostgreSQL', 'Custom Stack'],
   },
   {
     number: '03',
@@ -199,7 +199,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
       'Audit logs, fallback rules & cost monitoring',
     ],
     timeline: 'Scoped per workflow',
-    stack: ['Gemini', 'Claude', 'Supabase', 'Flutter'],
+    stack: ['Gemini', 'Claude', 'OpenAI', 'Python', 'Supabase', 'Flutter', 'Custom Stack'],
   },
 ];
 

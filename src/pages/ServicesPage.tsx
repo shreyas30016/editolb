@@ -108,15 +108,26 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                         Stack
                       </div>
                       <div className="flex flex-wrap gap-2">
-                        {pillar.stack.map((tech) => (
-                          <span
-                            key={tech}
-                            className="font-mono-code rounded-full border border-white/10 bg-[#161619] px-3 py-1 text-xs text-white/90"
-                          >
-                            {tech}
-                          </span>
-                        ))}
+                        {pillar.stack.map((tech) => {
+                          const isCustom = tech === 'Custom Stack';
+                          return (
+                            <span
+                              key={tech}
+                              className={`font-mono-code rounded-full border px-3 py-1 text-xs ${
+                                isCustom
+                                  ? 'border-[#ffb800]/45 bg-[#ffb800]/10 text-[#ffb800]'
+                                  : 'border-white/10 bg-[#161619] text-white/90'
+                              }`}
+                            >
+                              {isCustom ? '+ Custom Stack' : tech}
+                            </span>
+                          );
+                        })}
                       </div>
+                      <p className="mt-3 text-xs text-[#a8a8b0]">
+                        Adaptable to your existing codebase, APIs, or preferred
+                        tech stack.
+                      </p>
                     </div>
                   </div>
                 </div>
