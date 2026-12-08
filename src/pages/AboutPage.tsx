@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { EditoMark } from '../components/Logo';
 import { STUDIO_CONTACT, STUDIO_PRINCIPLES } from '../data/studioData';
 import type { RoutePath } from '../types';
 
@@ -78,7 +79,8 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="relative mx-auto flex aspect-square max-w-md flex-col items-center justify-center overflow-hidden rounded-3xl border border-white/10 bg-[#0e0e10] p-6">
+            {/* Desktop/tablet 3D showcase */}
+            <div className="relative mx-auto hidden aspect-square max-w-md flex-col items-center justify-center overflow-hidden rounded-3xl border border-white/10 bg-[#0e0e10] p-6 md:flex">
               <div className="h-full w-full pb-8">
                 <Suspense fallback={null}>
                   <HeroScene3D />
@@ -86,6 +88,21 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               </div>
               <div className="font-mono-code pointer-events-none absolute bottom-5 text-xs text-[#a8a8b0]">
                 {STUDIO_CONTACT.location} &middot; Independent Studio
+              </div>
+            </div>
+
+            {/* Mobile compact studio badge card */}
+            <div className="flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#0e0e10] p-5 md:hidden">
+              <div className="flex items-center gap-3.5">
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-[#050505]">
+                  <EditoMark className="h-7 w-7" />
+                </span>
+                <div>
+                  <div className="text-sm font-bold text-white">EditoLabs</div>
+                  <div className="font-mono-code mt-0.5 text-[11px] text-[#a8a8b0]">
+                    {STUDIO_CONTACT.location} &middot; Independent Studio
+                  </div>
+                </div>
               </div>
             </div>
           </div>

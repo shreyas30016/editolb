@@ -112,15 +112,25 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
             {/* Right Visual Showcase Column */}
             <div className="flex flex-col items-center lg:col-span-5">
-              {/* Spacious 3D Animated EditoLabs Emblem */}
-              <div className="h-[220px] w-full sm:h-[270px] lg:h-[360px]">
+              {/* 3D Animated EditoLabs Emblem (tablet/desktop >= 768px; mobile uses clean gradient + telemetry) */}
+              <div className="hidden h-[260px] w-full md:block lg:h-[360px]">
                 <Suspense fallback={null}>
                   <HeroScene3D />
                 </Suspense>
               </div>
 
-              {/* Sleek single-bar telemetry strip (no nested card clutter) */}
-              <div className="mt-2 grid w-full grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-[#0e0e10]/80 px-2 py-3.5 text-center backdrop-blur-xl sm:px-4">
+              {/* Mobile-only compact studio stack strip replacing 3D logo */}
+              <div className="mb-3 flex w-full flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/10 bg-[#0e0e10]/80 px-4 py-3 backdrop-blur-xl md:hidden">
+                <span className="font-mono-code text-[11px] font-medium text-[#ffb800]">
+                  CORE STACK
+                </span>
+                <span className="font-mono-code text-[11px] text-white/90">
+                  React &middot; Flutter &middot; Supabase &middot; AI
+                </span>
+              </div>
+
+              {/* Sleek single-bar telemetry strip */}
+              <div className="mt-1 grid w-full grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-[#0e0e10]/80 px-2 py-3.5 text-center backdrop-blur-xl sm:px-4 md:mt-2">
                 <div className="px-2">
                   <div className="font-mono-code text-[10px] tracking-[0.1em] text-[#a8a8b0] uppercase">
                     Cadence

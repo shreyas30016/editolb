@@ -42,8 +42,22 @@ function makeShape(points: Array<[number, number]>): THREE.Shape {
 export function HeroScene3D() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [webglFailed, setWebglFailed] = useState(false);
+  const [show3D, setShow3D] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(min-width: 768px)').matches
+      : true
+  );
 
   useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    const onChange = (e: MediaQueryListEvent) => setShow3D(e.matches);
+    setShow3D(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    if (!show3D) return;
     const container = containerRef.current;
     if (!container) return;
 
@@ -389,9 +403,9 @@ export function HeroScene3D() {
         container.removeChild(canvas);
       }
     };
-  }, []);
+  }, [show3D]);
 
-  if (webglFailed) {
+  if (webglFailed || !show3D) {
     return null;
   }
 
@@ -399,7 +413,7 @@ export function HeroScene3D() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none h-full w-full"
+      className="pointer-events-none hidden h-full w-full md:block"
       style={{
         maskImage:
           'radial-gradient(ellipse 84% 84% at 50% 50%, black 58%, transparent 100%)',
