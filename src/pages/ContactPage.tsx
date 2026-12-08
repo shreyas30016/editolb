@@ -74,6 +74,39 @@ export function ContactPage({ initialType, initialBudget }: ContactPageProps) {
       return;
     }
 
+    setStatus('submitting');
+    setErrorMessage('');
+
+    // 1. In production (Vercel), try direct Zoho SMTP (/api/contact) first
+    if (import.meta.env.PROD) {
+      try {
+        const apiRes = await fetch('/api/contact', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: name.trim(),
+            email: email.trim(),
+            company: company.trim(),
+            projectType,
+            budget,
+            message: brief.trim(),
+            botcheck,
+          }),
+        });
+
+        if (apiRes.ok) {
+          setStatus('success');
+          return;
+        }
+        // If 501 (Zoho SMTP env not configured yet) or 404, fall back to Web3Forms below
+      } catch {
+        // Fall through to Web3Forms
+      }
+    }
+
     if (!accessKey) {
       setStatus('error');
       setErrorMessage(
@@ -81,9 +114,6 @@ export function ContactPage({ initialType, initialBudget }: ContactPageProps) {
       );
       return;
     }
-
-    setStatus('submitting');
-    setErrorMessage('');
 
     try {
       const response = await fetch(WEB3FORMS_ENDPOINT, {
