@@ -1,12 +1,5 @@
 import { lazy, Suspense, useState } from 'react';
-import {
-  ArrowUpRight,
-  Cpu,
-  GitBranch,
-  Minus,
-  Plus,
-  ShieldCheck,
-} from 'lucide-react';
+import { ArrowUpRight, Minus, Plus } from 'lucide-react';
 import {
   HOME_FAQS,
   HOME_FEATURE_TABS,
@@ -14,7 +7,6 @@ import {
   VALUE_CARDS,
 } from '../data/studioData';
 import type { RoutePath } from '../types';
-import { EditoMark } from '../components/Logo';
 
 const HeroScene3D = lazy(() =>
   import('../components/HeroScene3D').then((m) => ({ default: m.HeroScene3D }))
@@ -119,78 +111,40 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </div>
 
             {/* Right Visual Showcase Column */}
-            <div className="lg:col-span-5">
-              {/* 3D Animated EditoLabs Emblem (dedicated slot, never behind text) */}
-              <div className="mb-4 h-[210px] w-full sm:h-[240px] lg:h-[260px]">
+            <div className="flex flex-col items-center lg:col-span-5">
+              {/* Spacious 3D Animated EditoLabs Emblem */}
+              <div className="h-[220px] w-full sm:h-[270px] lg:h-[360px]">
                 <Suspense fallback={null}>
                   <HeroScene3D />
                 </Suspense>
               </div>
 
-              {/* Studio Blueprint Glass Card */}
-              <div className="rounded-2xl border border-white/10 bg-[#0e0e10]/85 p-5 shadow-2xl backdrop-blur-xl sm:p-6">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-[#161619] text-[#ffb800]">
-                      <Cpu className="h-4 w-4" />
-                    </span>
-                    <div>
-                      <div className="text-sm font-bold text-white">
-                        Studio Blueprint
-                      </div>
-                      <div className="text-xs text-[#a8a8b0]">
-                        Release Architecture &middot; Production Ready
-                      </div>
-                    </div>
+              {/* Sleek single-bar telemetry strip (no nested card clutter) */}
+              <div className="mt-2 grid w-full grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-[#0e0e10]/80 px-2 py-3.5 text-center backdrop-blur-xl sm:px-4">
+                <div className="px-2">
+                  <div className="font-mono-code text-[10px] tracking-[0.1em] text-[#a8a8b0] uppercase">
+                    Cadence
                   </div>
-                  <span className="font-mono-code shrink-0 whitespace-nowrap rounded-full border border-[#ffb800]/50 bg-[#ffb800]/10 px-2.5 py-1 text-[11px] font-medium text-[#ffb800]">
-                    Active Sprint
-                  </span>
-                </div>
-
-                <div className="mt-5 flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-[#050505]/70 p-4">
-                  <div>
-                    <div className="font-mono-code text-[10px] font-medium tracking-[0.14em] text-[#ffb800] uppercase">
-                      Core Architecture
-                    </div>
-                    <div className="mt-1 text-base font-bold text-white">
-                      React + Flutter + AI
-                    </div>
-                    <div className="mt-0.5 text-xs text-[#a8a8b0]">
-                      Typed APIs, Supabase &amp; LLM workflows
-                    </div>
-                  </div>
-                  <EditoMark className="h-10 w-10" />
-                </div>
-
-                <div className="mt-4 grid grid-cols-2 gap-3">
-                  <div className="rounded-xl border border-white/10 bg-[#161619]/70 p-3.5">
-                    <div className="font-mono-code text-[10px] tracking-[0.12em] text-[#a8a8b0] uppercase">
-                      Deploy Cadence
-                    </div>
-                    <div className="mt-1 text-sm font-semibold text-white">
-                      Weekly Builds
-                    </div>
-                  </div>
-                  <div className="rounded-xl border border-white/10 bg-[#161619]/70 p-3.5">
-                    <div className="font-mono-code text-[10px] tracking-[0.12em] text-[#a8a8b0] uppercase">
-                      Code Ownership
-                    </div>
-                    <div className="mt-1 text-sm font-semibold text-white">
-                      100% Client IP
-                    </div>
+                  <div className="mt-1 text-xs font-semibold text-white sm:text-sm">
+                    Weekly Builds
                   </div>
                 </div>
-
-                <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3.5 text-xs text-[#a8a8b0]">
-                  <span className="font-mono-code inline-flex items-center gap-1.5">
-                    <GitBranch className="h-3.5 w-3.5 text-[#ffb800]" />
-                    <span>main branch &middot; CI verified</span>
-                  </span>
-                  <span className="font-mono-code inline-flex items-center gap-1 text-emerald-400">
-                    <ShieldCheck className="h-3.5 w-3.5" />
-                    <span>99.98% Uptime SLA</span>
-                  </span>
+                <div className="px-2">
+                  <div className="font-mono-code text-[10px] tracking-[0.1em] text-[#a8a8b0] uppercase">
+                    Ownership
+                  </div>
+                  <div className="mt-1 text-xs font-semibold text-white sm:text-sm">
+                    100% Client IP
+                  </div>
+                </div>
+                <div className="px-2">
+                  <div className="font-mono-code text-[10px] tracking-[0.1em] text-[#a8a8b0] uppercase">
+                    Status
+                  </div>
+                  <div className="mt-1 inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-[#ffb800] sm:text-sm">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    <span className="whitespace-nowrap">Active Sprint</span>
+                  </div>
                 </div>
               </div>
             </div>
