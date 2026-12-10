@@ -96,25 +96,32 @@ export const ORBITAL_STAGES: OrbitalStage[] = [
 
 export const VALUE_CARDS: ValueCardItem[] = [
   {
+    number: '01',
     title: 'Clear scope before code.',
     description:
       'Every feature, milestone, and trade-off is agreed on upfront—no surprise invoices.',
-    hasDiagram: true,
+    highlight: '40% Kickoff · 30% Beta · 30% Launch',
   },
   {
+    number: '02',
     title: 'Built around your workflow.',
     description:
       'Custom UI and data models tailored to how your team and customers actually operate.',
+    highlight: 'Tailored UX & database schema',
   },
   {
+    number: '03',
     title: 'Weekly working previews.',
     description:
       'You test live staging URLs every week instead of waiting months for a final reveal.',
+    highlight: 'Live staging links every sprint',
   },
   {
+    number: '04',
     title: 'Full ownership & warranty.',
     description:
       '100% source code in your GitHub plus 30 days of free post-launch stabilization.',
+    highlight: '100% GitHub IP · 30-day warranty',
   },
 ];
 

@@ -29,9 +29,9 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
           </p>
         </div>
 
-        {/* Billing, Warranty & GST Terms Strip */}
-        <div className="mt-10 grid grid-cols-1 gap-4 rounded-2xl border border-white/10 bg-[#0e0e10]/80 p-5 sm:grid-cols-3 sm:p-6">
-          <div>
+        {/* Billing, Warranty & Terms Strip */}
+        <div className="mt-10 grid grid-cols-1 divide-y divide-white/10 rounded-2xl border border-white/10 bg-[#0e0e10]/80 px-5 py-2 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-2 sm:py-5">
+          <div className="py-3.5 sm:px-5 sm:py-0">
             <div className="font-mono-code text-[11px] font-medium tracking-[0.12em] text-[#ffb800] uppercase">
               Milestone Billing
             </div>
@@ -39,7 +39,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
               40% Kickoff &middot; 30% Beta &middot; 30% Handover
             </div>
           </div>
-          <div>
+          <div className="py-3.5 sm:px-5 sm:py-0">
             <div className="font-mono-code text-[11px] font-medium tracking-[0.12em] text-[#ffb800] uppercase">
               Post-Launch Support
             </div>
@@ -47,7 +47,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
               30-day free bug-fix &amp; stabilization warranty
             </div>
           </div>
-          <div>
+          <div className="py-3.5 sm:px-5 sm:py-0">
             <div className="font-mono-code text-[11px] font-medium tracking-[0.12em] text-[#ffb800] uppercase">
               Agreement &amp; IP
             </div>

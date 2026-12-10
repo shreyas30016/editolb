@@ -1,5 +1,13 @@
 import { lazy, Suspense, useState } from 'react';
-import { ArrowUpRight, Minus, Plus } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Eye,
+  FileCheck2,
+  Minus,
+  Plus,
+  ShieldCheck,
+  Workflow,
+} from 'lucide-react';
 import {
   HOME_FAQS,
   HOME_FEATURE_TABS,
@@ -7,6 +15,8 @@ import {
   VALUE_CARDS,
 } from '../data/studioData';
 import type { RoutePath } from '../types';
+
+const VALUE_ICONS = [FileCheck2, Workflow, Eye, ShieldCheck];
 
 const HeroScene3D = lazy(() =>
   import('../components/HeroScene3D').then((m) => ({ default: m.HeroScene3D }))
@@ -92,68 +102,67 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </button>
               </div>
 
-              <div className="mt-7 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-[#0e0e10]/60 px-4 py-1.5 text-xs text-[#a8a8b0]">
-                <span className="font-mono-code text-white/80">
-                  Websites &middot; Web Apps &middot; AI Software
-                </span>
-              </div>
-
-              <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#a8a8b0]">
+              <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#a8a8b0]">
                 <span className="inline-flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                   <span>Fixed-scope milestones</span>
                 </span>
-                <span className="text-white/20">|</span>
-                <span>Direct engineer access</span>
-                <span className="text-white/20">|</span>
-                <span>Web, mobile &amp; internal tools</span>
+                <span className="inline-flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#ffb800]" />
+                  <span>Direct engineer access</span>
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-white/40" />
+                  <span>Web, mobile &amp; AI tools</span>
+                </span>
               </div>
             </div>
 
             {/* Right Visual Showcase Column */}
             <div className="flex flex-col items-center lg:col-span-5">
-              {/* 3D Animated EditoLabs Emblem (tablet/desktop >= 768px; mobile uses clean gradient + telemetry) */}
+              {/* 3D Animated EditoLabs Emblem (tablet/desktop >= 768px) */}
               <div className="hidden h-[260px] w-full md:block lg:h-[360px]">
                 <Suspense fallback={null}>
                   <HeroScene3D />
                 </Suspense>
               </div>
 
-              {/* Mobile-only compact studio stack strip replacing 3D logo */}
-              <div className="mb-3 flex w-full flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/10 bg-[#0e0e10]/80 px-4 py-3 backdrop-blur-xl md:hidden">
-                <span className="font-mono-code text-[11px] font-medium text-[#ffb800]">
-                  CORE STACK
-                </span>
-                <span className="font-mono-code text-[11px] text-white/90">
-                  React &middot; Flutter &middot; Supabase &middot; AI
-                </span>
-              </div>
+              {/* Unified Studio Summary Card (one cohesive card on mobile & desktop) */}
+              <div className="w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0e0e10]/85 backdrop-blur-xl md:mt-2">
+                <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.02] px-4 py-2.5 md:hidden">
+                  <span className="font-mono-code text-[10px] font-semibold tracking-[0.12em] text-[#ffb800] uppercase">
+                    Core Stack
+                  </span>
+                  <span className="font-mono-code text-[11px] text-white/90">
+                    React &middot; Flutter &middot; Supabase &middot; AI
+                  </span>
+                </div>
 
-              {/* Sleek single-bar telemetry strip */}
-              <div className="mt-1 grid w-full grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-[#0e0e10]/80 px-2 py-3.5 text-center backdrop-blur-xl sm:px-4 md:mt-2">
-                <div className="px-2">
-                  <div className="font-mono-code text-[10px] tracking-[0.1em] text-[#a8a8b0] uppercase">
-                    Cadence
+                <div className="grid grid-cols-3 divide-x divide-white/10 px-2 py-3.5 text-center sm:px-4">
+                  <div className="px-1.5 sm:px-2">
+                    <div className="font-mono-code text-[10px] tracking-[0.08em] text-[#a8a8b0] uppercase">
+                      Cadence
+                    </div>
+                    <div className="mt-1 text-xs font-semibold text-white sm:text-sm">
+                      Weekly Builds
+                    </div>
                   </div>
-                  <div className="mt-1 text-xs font-semibold text-white sm:text-sm">
-                    Weekly Builds
+                  <div className="px-1.5 sm:px-2">
+                    <div className="font-mono-code text-[10px] tracking-[0.08em] text-[#a8a8b0] uppercase">
+                      Ownership
+                    </div>
+                    <div className="mt-1 text-xs font-semibold text-white sm:text-sm">
+                      100% Client IP
+                    </div>
                   </div>
-                </div>
-                <div className="px-2">
-                  <div className="font-mono-code text-[10px] tracking-[0.1em] text-[#a8a8b0] uppercase">
-                    Ownership
-                  </div>
-                  <div className="mt-1 text-xs font-semibold text-white sm:text-sm">
-                    100% Client IP
-                  </div>
-                </div>
-                <div className="px-2">
-                  <div className="font-mono-code text-[10px] tracking-[0.1em] text-[#a8a8b0] uppercase">
-                    Status
-                  </div>
-                  <div className="mt-1 inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-[#ffb800] sm:text-sm">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                    <span className="whitespace-nowrap">Active Sprint</span>
+                  <div className="px-1.5 sm:px-2">
+                    <div className="font-mono-code text-[10px] tracking-[0.08em] text-[#a8a8b0] uppercase">
+                      Status
+                    </div>
+                    <div className="mt-1 inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-[#ffb800] sm:text-sm">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                      <span className="whitespace-nowrap">Active Sprint</span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -208,16 +217,16 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 {activeStage.title}
               </h3>
 
-              <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
                 {activeStage.milestones.map((item) => (
                   <div
                     key={item.label}
-                    className="rounded-xl border border-white/10 bg-[#050505]/75 p-4"
+                    className="flex items-center justify-between rounded-xl border border-white/10 bg-[#050505]/75 px-4 py-3 sm:block sm:p-4"
                   >
                     <div className="text-xs font-medium text-[#a8a8b0]">
                       {item.label}
                     </div>
-                    <div className="font-mono-code mt-1.5 text-sm font-semibold text-[#ffb800]">
+                    <div className="font-mono-code text-xs font-semibold text-[#ffb800] sm:mt-1.5 sm:text-sm">
                       {item.status}
                     </div>
                   </div>
@@ -257,34 +266,38 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </h2>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {VALUE_CARDS.map((card) => (
-              <article
-                key={card.title}
-                className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0e0e10] p-6 transition-colors hover:border-[#ffb800]/40"
-              >
-                <div>
-                  {card.hasDiagram && (
-                    <div className="mb-5 rounded-xl border border-white/10 bg-[#050505] p-3.5">
-                      <div className="font-mono-code flex items-center justify-between text-[11px] text-[#ffb800]">
-                        <span>40% Kickoff</span>
-                        <span>&rarr;</span>
-                        <span>30% Beta</span>
-                        <span>&rarr;</span>
-                        <span>30% Launch</span>
-                      </div>
-                      <div className="font-mono-code mt-2 border-t border-white/10 pt-2 text-[10px] text-[#a8a8b0]">
-                        Written Scope &middot; 30-Day Bug Warranty
-                      </div>
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+            {VALUE_CARDS.map((card, idx) => {
+              const Icon = VALUE_ICONS[idx % VALUE_ICONS.length];
+              return (
+                <article
+                  key={card.title}
+                  className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0e0e10] bg-[radial-gradient(circle_at_top_left,rgba(255,184,0,0.06),transparent_60%)] p-5 transition-colors hover:border-[#ffb800]/40 sm:p-6"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#ffb800]/25 bg-[#ffb800]/10 text-[#ffb800]">
+                        <Icon className="h-4 w-4" />
+                      </span>
+                      <span className="font-mono-code text-xs font-semibold text-white/35">
+                        {card.number}
+                      </span>
                     </div>
-                  )}
-                  <h3 className="text-lg font-bold text-white">{card.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#a8a8b0]">
-                    {card.description}
-                  </p>
-                </div>
-              </article>
-            ))}
+
+                    <h3 className="mt-4 text-lg font-bold text-white">
+                      {card.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#a8a8b0]">
+                      {card.description}
+                    </p>
+                  </div>
+
+                  <div className="font-mono-code mt-5 border-t border-white/[0.08] pt-3.5 text-[11px] font-medium text-[#ffb800]/90">
+                    {card.highlight}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

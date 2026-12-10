@@ -24,9 +24,10 @@ export interface OrbitalStage {
 }
 
 export interface ValueCardItem {
+  number: string;
   title: string;
   description: string;
-  hasDiagram?: boolean;
+  highlight: string;
 }
 
 export interface FeatureTabItem {

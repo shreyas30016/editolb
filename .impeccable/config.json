@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/pages/HomePage.tsx"
+        ],
+        "createdAt": "2026-12-10T14:01:24.222Z",
+        "reason": "teammate AI Studio design: intentional hero emphasis on 'engineering'"
+      }
+    ]
+  }
+}

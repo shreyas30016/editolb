@@ -7,5 +7,6 @@ dist-ssr
 !.env.example
 .DS_Store
 Thumbs.db
+.impeccable/hook.cache.json
 
 .vercel

@@ -42,8 +42,8 @@ export function WorkflowPage({ onNavigate }: WorkflowPageProps) {
             Every project follows five clear checkpoints with frequent working
             staging links and zero black-box surprises.
           </p>
-          <div className="mt-5 inline-flex items-center gap-2.5 rounded-full border border-[#ffb800]/35 bg-[#ffb800]/10 px-4 py-2 text-xs font-medium text-[#fff3c4]">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#ffb800]" />
+          <div className="mt-5 inline-flex items-start gap-2.5 rounded-2xl border border-[#ffb800]/35 bg-[#ffb800]/10 px-4 py-2.5 text-xs font-medium text-[#fff3c4] sm:items-center sm:rounded-full sm:py-2">
+            <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ffb800] sm:mt-0" />
             <span>
               Completion time depends on project complexity &mdash; your project
               might be ready within 1 week as well.
@@ -52,15 +52,18 @@ export function WorkflowPage({ onNavigate }: WorkflowPageProps) {
         </div>
 
         {/* 5-Step Horizontal Selector */}
-        <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-5">
-          {WORKFLOW_STEPS.map((step) => {
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:grid-cols-5">
+          {WORKFLOW_STEPS.map((step, idx) => {
             const isActive = step.number === activeStep.number;
+            const isLast = idx === WORKFLOW_STEPS.length - 1;
             return (
               <button
                 key={step.number}
                 type="button"
                 onClick={() => setActiveStepNum(step.number)}
                 className={`cursor-pointer rounded-2xl border p-4 text-left transition-all ${
+                  isLast ? 'col-span-2 sm:col-span-1' : ''
+                } ${
                   isActive
                     ? 'border-[#ffb800] bg-[#161619]'
                     : 'border-white/10 bg-[#0e0e10] hover:border-white/25'

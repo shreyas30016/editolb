@@ -38,7 +38,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
           {SERVICE_PILLARS.map((pillar) => (
             <article
               key={pillar.number}
-              className="rounded-3xl border border-white/10 bg-[#0e0e10]/90 p-7 backdrop-blur-md transition-colors hover:border-[#ffb800]/40 sm:p-9"
+              className="rounded-3xl border border-white/10 bg-[#0e0e10]/90 p-5 backdrop-blur-md transition-colors hover:border-[#ffb800]/40 sm:p-9"
             >
               <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
                 <div className="flex flex-col justify-between lg:col-span-5">
