@@ -42,7 +42,7 @@ export function Footer({
               <button
                 type="button"
                 onClick={() => onChangeAudience('founders')}
-                className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                className={`btn-press cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold ${
                   audienceMode === 'founders'
                     ? 'bg-white text-[#050505]'
                     : 'text-[#a8a8b0] hover:text-white'
@@ -53,7 +53,7 @@ export function Footer({
               <button
                 type="button"
                 onClick={() => onChangeAudience('teams')}
-                className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                className={`btn-press cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold ${
                   audienceMode === 'teams'
                     ? 'bg-white text-[#050505]'
                     : 'text-[#a8a8b0] hover:text-white'

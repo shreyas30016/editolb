@@ -145,7 +145,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
             <table className="w-full min-w-[600px] text-left text-sm">
               <thead>
                 <tr className="border-b border-white/10 text-xs uppercase">
-                  <th className="font-mono-code px-6 py-4 font-medium tracking-wider text-[#a8a8b0]">
+                  <th className="font-mono-code sticky left-0 bg-[#0e0e10] px-5 py-4 font-medium tracking-wider text-[#a8a8b0] sm:px-6">
                     Capability
                   </th>
                   <th className="px-6 py-4 font-bold text-white">
@@ -162,7 +162,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
               <tbody className="divide-y divide-white/10">
                 {PRICING_COMPARISON.map((row) => (
                   <tr key={row.feature} className="hover:bg-white/[0.02]">
-                    <td className="px-6 py-4 font-medium text-white">
+                    <td className="sticky left-0 bg-[#0e0e10] px-5 py-4 font-medium text-white sm:px-6">
                       {row.feature}
                     </td>
                     <td className="px-6 py-4 text-[#a8a8b0]">{row.sprint}</td>

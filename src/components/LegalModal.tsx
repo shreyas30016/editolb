@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { X } from 'lucide-react';
 import { STUDIO_CONTACT } from '../data/studioData';
 
@@ -7,6 +8,15 @@ interface LegalModalProps {
 }
 
 export function LegalModal({ type, onClose }: LegalModalProps) {
+  useEffect(() => {
+    if (!type) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [type, onClose]);
+
   if (!type) return null;
 
   const isPrivacy = type === 'privacy';
@@ -20,7 +30,7 @@ export function LegalModal({ type, onClose }: LegalModalProps) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg rounded-2xl border border-white/10 bg-[#0e0e10] p-6 shadow-2xl sm:p-8"
+        className="animate-modal-enter w-full max-w-lg rounded-2xl border border-white/10 bg-[#0e0e10] p-6 shadow-2xl sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">

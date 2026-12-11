@@ -155,7 +155,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                   key={mod.id}
                   type="button"
                   onClick={() => setActiveModuleId(mod.id)}
-                  className={`cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                  className={`btn-press cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold sm:text-sm ${
                     active
                       ? 'border-[#ffb800] bg-gradient-to-r from-[#ffb800] to-[#ff5500] text-[#050505]'
                       : 'border-white/10 bg-[#0e0e10] text-[#a8a8b0] hover:text-white'
@@ -167,16 +167,18 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
             })}
           </div>
 
-          <div className="mt-6 rounded-2xl border border-white/10 bg-[#0e0e10] p-7">
-            <h3 className="text-xl font-bold text-white">
-              {activeModule.title}
-            </h3>
-            <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#a8a8b0]">
-              {activeModule.summary}
-            </p>
-            <p className="font-mono-code mt-4 text-xs text-[#ffb800]">
-              {activeModule.includes}
-            </p>
+          <div className="mt-6 rounded-2xl border border-white/10 bg-[#0e0e10] p-6 sm:p-7">
+            <div key={activeModule.id} className="animate-surface-enter">
+              <h3 className="text-xl font-bold text-white">
+                {activeModule.title}
+              </h3>
+              <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#a8a8b0]">
+                {activeModule.summary}
+              </p>
+              <p className="font-mono-code mt-4 text-xs text-[#ffb800]">
+                {activeModule.includes}
+              </p>
+            </div>
           </div>
         </div>
 

@@ -10,7 +10,7 @@ function createGlowTexture(): THREE.CanvasTexture | null {
 
   const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
   gradient.addColorStop(0, 'rgba(255, 255, 255, 1)');
-  gradient.addColorStop(0.28, 'rgba(253, 224, 71, 0.8)');
+  gradient.addColorStop(0.28, 'rgba(253, 224, 71, 0.85)');
   gradient.addColorStop(0.62, 'rgba(249, 115, 22, 0.25)');
   gradient.addColorStop(1, 'rgba(249, 115, 22, 0)');
 
@@ -18,6 +18,39 @@ function createGlowTexture(): THREE.CanvasTexture | null {
   ctx.fillRect(0, 0, 64, 64);
 
   const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+/** Lightweight procedural warm-amber studio softbox texture for PBR clearcoat reflections. */
+function createStudioEnvTexture(): THREE.CanvasTexture | null {
+  const canvas = document.createElement('canvas');
+  canvas.width = 256;
+  canvas.height = 128;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+
+  ctx.fillStyle = '#070608';
+  ctx.fillRect(0, 0, 256, 128);
+
+  const keySoftbox = ctx.createRadialGradient(185, 34, 4, 185, 34, 75);
+  keySoftbox.addColorStop(0, '#fff7dc');
+  keySoftbox.addColorStop(0.45, '#ffb800');
+  keySoftbox.addColorStop(1, 'rgba(255, 184, 0, 0)');
+  ctx.fillStyle = keySoftbox;
+  ctx.fillRect(0, 0, 256, 128);
+
+  const rimSoftbox = ctx.createRadialGradient(54, 94, 4, 54, 94, 68);
+  rimSoftbox.addColorStop(0, '#ff8c00');
+  rimSoftbox.addColorStop(0.5, '#c82800');
+  rimSoftbox.addColorStop(1, 'rgba(200, 40, 0, 0)');
+  ctx.fillStyle = rimSoftbox;
+  ctx.fillRect(0, 0, 256, 128);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.mapping = THREE.EquirectangularReflectionMapping;
+  texture.colorSpace = THREE.SRGBColorSpace;
   texture.needsUpdate = true;
   return texture;
 }
@@ -80,7 +113,7 @@ export function HeroScene3D() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setClearColor(0x000000, 0);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 1.15;
 
     const canvas = renderer.domElement;
     canvas.style.width = '100%';
@@ -93,43 +126,54 @@ export function HeroScene3D() {
     const width = container.clientWidth || 600;
     const height = container.clientHeight || 560;
     const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
-    camera.position.set(0, 0.05, 6.8);
+    camera.position.set(0, 0.05, 6.9);
     renderer.setSize(width, height, false);
 
     const geometries: THREE.BufferGeometry[] = [];
     const materials: THREE.Material[] = [];
     const textures: THREE.Texture[] = [];
 
+    // Procedural PMREM studio environment for metallic clearcoat highlights
+    const studioTexture = createStudioEnvTexture();
+    let envRT: THREE.WebGLRenderTarget | null = null;
+    if (studioTexture) {
+      textures.push(studioTexture);
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      envRT = pmrem.fromEquirectangular(studioTexture);
+      scene.environment = envRT.texture;
+      scene.environmentIntensity = 0.85;
+      pmrem.dispose();
+    }
+
     const glowTexture = createGlowTexture();
     if (glowTexture) textures.push(glowTexture);
 
-    // Studio lighting tailored to warm amber/orange specular facets
-    scene.add(new THREE.AmbientLight(0x2a1a12, 1.5));
+    // Three-point physical studio lighting (candela + directional fill)
+    scene.add(new THREE.HemisphereLight(0xfff3c4, 0x1a0d08, 0.85));
 
-    const keyLight = new THREE.PointLight(0xffedd5, 28, 18, 1.5);
+    const keyLight = new THREE.PointLight(0xffedd5, 42, 18, 2);
     keyLight.position.set(2.8, 3.0, 4.2);
     scene.add(keyLight);
 
-    const warmLight = new THREE.PointLight(0xf97316, 24, 16, 1.5);
+    const warmLight = new THREE.PointLight(0xff5500, 38, 16, 2);
     warmLight.position.set(-2.6, -2.4, 3.4);
     scene.add(warmLight);
 
-    const rimLight = new THREE.DirectionalLight(0xfbbf24, 1.25);
-    rimLight.position.set(-3, 2.5, -2);
+    const rimLight = new THREE.DirectionalLight(0xffb800, 1.35);
+    rimLight.position.set(-3.2, 2.6, -2.2);
     scene.add(rimLight);
 
     const sculpture = new THREE.Group();
-    sculpture.rotation.set(0.08, -0.26, 0);
+    sculpture.rotation.set(0.08, -0.24, 0);
     scene.add(sculpture);
 
-    // Custom 3D extruded EditoLabs isometric "E" emblem pieces
     const extrudeDepth = 0.34;
     const extrudeSettings: THREE.ExtrudeGeometryOptions = {
       depth: extrudeDepth,
       bevelEnabled: true,
-      bevelThickness: 0.04,
-      bevelSize: 0.035,
-      bevelSegments: 3,
+      bevelThickness: 0.045,
+      bevelSize: 0.038,
+      bevelSegments: 4,
     };
 
     const pieces: Array<{
@@ -139,6 +183,7 @@ export function HeroScene3D() {
       emissiveIntensity: number;
       metalness: number;
       roughness: number;
+      clearcoat: number;
       zOffset: number;
       edgeColor: number;
     }> = [
@@ -154,9 +199,10 @@ export function HeroScene3D() {
         ],
         color: 0xfde68a,
         emissive: 0xf59e0b,
-        emissiveIntensity: 0.22,
-        metalness: 0.55,
-        roughness: 0.22,
+        emissiveIntensity: 0.18,
+        metalness: 0.65,
+        roughness: 0.18,
+        clearcoat: 0.9,
         zOffset: 0.02,
         edgeColor: 0xfef3c7,
       },
@@ -173,10 +219,11 @@ export function HeroScene3D() {
         ],
         color: 0xfffbeb,
         emissive: 0xfde68a,
-        emissiveIntensity: 0.26,
-        metalness: 0.4,
-        roughness: 0.16,
-        zOffset: 0.07,
+        emissiveIntensity: 0.22,
+        metalness: 0.45,
+        roughness: 0.12,
+        clearcoat: 1.0,
+        zOffset: 0.08,
         edgeColor: 0xffffff,
       },
       // Middle bar
@@ -189,9 +236,10 @@ export function HeroScene3D() {
         ],
         color: 0xfcd34d,
         emissive: 0xf97316,
-        emissiveIntensity: 0.24,
-        metalness: 0.55,
-        roughness: 0.2,
+        emissiveIntensity: 0.2,
+        metalness: 0.62,
+        roughness: 0.16,
+        clearcoat: 0.9,
         zOffset: 0.04,
         edgeColor: 0xfef3c7,
       },
@@ -207,11 +255,12 @@ export function HeroScene3D() {
           [10.8, 66],
           [10.8, 60.2],
         ],
-        color: 0xf97316,
-        emissive: 0xea580c,
-        emissiveIntensity: 0.32,
-        metalness: 0.62,
-        roughness: 0.24,
+        color: 0xff5500,
+        emissive: 0xc82800,
+        emissiveIntensity: 0.28,
+        metalness: 0.7,
+        roughness: 0.2,
+        clearcoat: 0.85,
         zOffset: 0,
         edgeColor: 0xfdba74,
       },
@@ -223,11 +272,12 @@ export function HeroScene3D() {
           [92.5, 70.3],
           [68.5, 84],
         ],
-        color: 0xfbbf24,
+        color: 0xffb800,
         emissive: 0xf59e0b,
-        emissiveIntensity: 0.22,
-        metalness: 0.5,
-        roughness: 0.2,
+        emissiveIntensity: 0.2,
+        metalness: 0.58,
+        roughness: 0.16,
+        clearcoat: 0.9,
         zOffset: 0.05,
         edgeColor: 0xfef08a,
       },
@@ -244,12 +294,14 @@ export function HeroScene3D() {
       const geo = new THREE.ExtrudeGeometry(shape, extrudeSettings);
       geo.translate(0, 0, -extrudeDepth / 2);
 
-      const mat = new THREE.MeshStandardMaterial({
+      const mat = new THREE.MeshPhysicalMaterial({
         color: p.color,
         emissive: p.emissive,
         emissiveIntensity: p.emissiveIntensity,
         metalness: p.metalness,
         roughness: p.roughness,
+        clearcoat: p.clearcoat,
+        clearcoatRoughness: 0.1,
       });
 
       const mesh = new THREE.Mesh(geo, mat);
@@ -264,38 +316,86 @@ export function HeroScene3D() {
       mesh.add(new THREE.LineSegments(edgeGeo, edgeMat));
 
       emblemGroup.add(mesh);
-      pieceMeshes.push({ mesh, baseZ: p.zOffset, phase: idx * 0.9 });
+      pieceMeshes.push({ mesh, baseZ: p.zOffset, phase: idx * 0.85 });
       geometries.push(geo, edgeGeo);
       materials.push(mat, edgeMat);
     });
 
-    // Subtle dark architectural frame behind the emblem (clean geometric hex outline)
-    const hexFrameGeo = new THREE.RingGeometry(2.38, 2.4, 6);
+    // Sleek angled luminous orbital rings + orbiting light nodes around the "E"
+    const satGeo = new THREE.SphereGeometry(0.052, 16, 16);
+    geometries.push(satGeo);
+
+    const orbitConfigs = [
+      {
+        radius: 2.36,
+        tube: 0.011,
+        color: 0xffb800,
+        opacity: 0.3,
+        tilt: new THREE.Euler(Math.PI / 2.6, 0.38, 0.12),
+        speed: 0.42,
+        satColor: 0xfff3c4,
+      },
+      {
+        radius: 2.64,
+        tube: 0.008,
+        color: 0xff5500,
+        opacity: 0.22,
+        tilt: new THREE.Euler(-Math.PI / 3.1, -0.45, 0.24),
+        speed: -0.32,
+        satColor: 0xffb800,
+      },
+    ];
+
+    const orbitGroups = orbitConfigs.map((cfg) => {
+      const group = new THREE.Group();
+      group.rotation.copy(cfg.tilt);
+
+      const torusGeo = new THREE.TorusGeometry(cfg.radius, cfg.tube, 12, 120);
+      const torusMat = new THREE.MeshBasicMaterial({
+        color: cfg.color,
+        transparent: true,
+        opacity: cfg.opacity,
+      });
+      group.add(new THREE.Mesh(torusGeo, torusMat));
+
+      const satMat = new THREE.MeshBasicMaterial({ color: cfg.satColor });
+      const sat = new THREE.Mesh(satGeo, satMat);
+      sat.position.set(cfg.radius, 0, 0);
+      group.add(sat);
+
+      geometries.push(torusGeo);
+      materials.push(torusMat, satMat);
+      sculpture.add(group);
+      return { group, speed: cfg.speed };
+    });
+
+    // Subtle hexagonal wireframe frame behind the emblem
+    const hexFrameGeo = new THREE.RingGeometry(2.26, 2.28, 6);
     const hexFrameMat = new THREE.MeshBasicMaterial({
-      color: 0xf97316,
+      color: 0xff5500,
       transparent: true,
       opacity: 0.16,
       side: THREE.DoubleSide,
     });
     const hexFrame = new THREE.Mesh(hexFrameGeo, hexFrameMat);
-    hexFrame.position.z = -0.75;
+    hexFrame.position.z = -0.82;
     hexFrame.rotation.z = Math.PI / 6;
     sculpture.add(hexFrame);
     geometries.push(hexFrameGeo);
     materials.push(hexFrameMat);
 
-    // Subtle floating ember motes in depth
+    // Floating ember motes
     const particleCount = 72;
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
     const palette = [
-      new THREE.Color(0xfbbf24),
-      new THREE.Color(0xf97316),
-      new THREE.Color(0xfef3c7),
+      new THREE.Color(0xffb800),
+      new THREE.Color(0xff5500),
+      new THREE.Color(0xfff3c4),
     ];
 
     for (let i = 0; i < particleCount; i++) {
-      const r = 1.9 + Math.random() * 2.4;
+      const r = 1.95 + Math.random() * 2.4;
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos(2 * Math.random() - 1);
 
@@ -321,7 +421,7 @@ export function HeroScene3D() {
       map: glowTexture ?? undefined,
       vertexColors: true,
       transparent: true,
-      opacity: 0.65,
+      opacity: 0.68,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -350,54 +450,82 @@ export function HeroScene3D() {
     const resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(container);
 
-    let rafId = 0;
-    const clock = new THREE.Clock();
+    // THREE.Timer prevents delta spikes when switching browser tabs
+    const timer = new THREE.Timer();
+    timer.connect(document);
 
     const animate = () => {
-      const elapsed = clock.getElapsedTime();
+      timer.update();
+      const delta = Math.min(timer.getDelta(), 0.05);
+      const elapsed = timer.getElapsed();
       const motionScale = prefersReducedMotion ? 0 : 1;
 
-      currentPointer.x += (targetPointer.x - currentPointer.x) * 0.05;
-      currentPointer.y += (targetPointer.y - currentPointer.y) * 0.05;
+      // Damped spring-like pointer smoothing
+      const damp = 1 - Math.exp(-5 * delta);
+      currentPointer.x += (targetPointer.x - currentPointer.x) * damp;
+      currentPointer.y += (targetPointer.y - currentPointer.y) * damp;
 
-      // Subtle living depth breathing across the 5 facets of the EditoLabs "E"
-      for (const item of pieceMeshes) {
-        item.mesh.position.z =
-          item.baseZ + Math.sin(elapsed * 1.4 + item.phase) * 0.045 * motionScale;
+      // Smooth initial assembly curve (0 -> 1 over first 0.9s, ease-out cubic)
+      const introProgress = prefersReducedMotion
+        ? 1
+        : Math.min(1, elapsed / 0.9);
+      const easeOut = 1 - Math.pow(1 - introProgress, 3);
+
+      // Living facet depth breathing + smooth intro settle
+      pieceMeshes.forEach((item, idx) => {
+        const introOffset = (1 - easeOut) * (0.45 + idx * 0.14);
+        const breathe =
+          Math.sin(elapsed * 1.4 + item.phase) * 0.048 * motionScale;
+        item.mesh.position.z = item.baseZ + introOffset + breathe;
+      });
+
+      // Gyro orbital rings around the emblem
+      for (const orb of orbitGroups) {
+        orb.group.rotation.z += orb.speed * delta * motionScale;
       }
 
-      // Gentle 3D sway + pointer parallax (keeps the "E" always readable)
+      // Gentle 3D sway + pointer parallax
       sculpture.rotation.y =
-        -0.24 +
+        -0.22 +
         Math.sin(elapsed * 0.55) * 0.16 * motionScale +
-        currentPointer.x * 0.28;
+        currentPointer.x * 0.3;
       sculpture.rotation.x =
         0.06 +
         Math.cos(elapsed * 0.45) * 0.07 * motionScale -
-        currentPointer.y * 0.2;
-      sculpture.position.y = Math.sin(elapsed * 1.05) * 0.1 * motionScale;
+        currentPointer.y * 0.22;
+      sculpture.position.y = Math.sin(elapsed * 1.05) * 0.09 * motionScale;
 
-      hexFrame.rotation.z = Math.PI / 6 + elapsed * 0.04 * motionScale;
+      hexFrame.rotation.z = Math.PI / 6 + elapsed * 0.045 * motionScale;
       particles.rotation.y = elapsed * 0.035 * motionScale;
 
-      keyLight.position.x = 2.6 + Math.cos(elapsed * 0.7) * 0.9 * motionScale;
-      keyLight.position.y = 2.8 + Math.sin(elapsed * 0.6) * 0.6 * motionScale;
+      // Moving key light tracks pointer slightly for living metallic reflections
+      keyLight.position.x =
+        2.6 +
+        Math.cos(elapsed * 0.7) * 0.85 * motionScale +
+        currentPointer.x * 1.2;
+      keyLight.position.y =
+        2.8 +
+        Math.sin(elapsed * 0.6) * 0.55 * motionScale +
+        currentPointer.y * 0.9;
 
       renderer.render(scene, camera);
-      if (!prefersReducedMotion) {
-        rafId = window.requestAnimationFrame(animate);
-      }
     };
 
-    animate();
+    if (prefersReducedMotion) {
+      animate();
+    } else {
+      renderer.setAnimationLoop(animate);
+    }
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      renderer.setAnimationLoop(null);
+      timer.disconnect();
       window.removeEventListener('pointermove', handlePointerMove);
       resizeObserver.disconnect();
       geometries.forEach((g) => g.dispose());
       materials.forEach((m) => m.dispose());
       textures.forEach((t) => t.dispose());
+      envRT?.dispose();
       renderer.dispose();
       if (canvas.parentNode === container) {
         container.removeChild(canvas);

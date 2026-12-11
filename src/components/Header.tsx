@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { HEADER_NAV_LINKS } from '../data/studioData';
 import type { RoutePath } from '../types';
@@ -12,13 +12,25 @@ interface HeaderProps {
 export function Header({ currentPath, onNavigate }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
+
   const handleNav = (path: RoutePath) => {
     setMobileOpen(false);
     onNavigate(path);
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#050505]/80 backdrop-blur-xl">
+    <header
+      className="sticky top-0 z-50 border-b border-white/10 bg-[#050505]/85 backdrop-blur-xl"
+      style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
+    >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-6 md:h-20 lg:px-8">
         <Logo onClick={() => handleNav('/')} />
 
@@ -62,7 +74,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#0e0e10] text-white md:hidden"
+          className="btn-press flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#0e0e10] text-white md:hidden"
           aria-label="Toggle navigation menu"
           aria-expanded={mobileOpen}
         >
@@ -71,7 +83,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-white/10 bg-[#0e0e10] px-5 py-5 md:hidden">
+        <div className="animate-surface-enter border-t border-white/10 bg-[#0e0e10] px-5 py-5 md:hidden">
           <nav className="flex flex-col gap-3" aria-label="Mobile Navigation">
             {HEADER_NAV_LINKS.map((item) => {
               const isActive = currentPath === item.path;

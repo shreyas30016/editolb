@@ -84,31 +84,38 @@ export function WorkflowPage({ onNavigate }: WorkflowPageProps) {
         </div>
 
         {/* Active Step Detail Bar */}
-        <div className="mt-6 flex flex-col justify-between gap-6 rounded-3xl border border-white/10 bg-[#0e0e10] p-7 sm:p-8 lg:flex-row lg:items-center">
-          <div className="max-w-2xl">
-            <span className="font-mono-code text-xs font-medium text-[#ffb800] uppercase">
-              Stage {activeStep.number} &middot; {activeStep.timeline}
-            </span>
-            <h2 className="mt-2 text-2xl font-bold text-white">
-              {activeStep.title}
-            </h2>
-            <p className="mt-2.5 text-sm leading-relaxed text-[#a8a8b0]">
-              {activeStep.summary}
-            </p>
-            <div className="font-mono-code mt-4 text-xs text-white/90">
-              Deliverable:{' '}
-              <span className="text-[#ffb800]">{activeStep.deliverable}</span>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => onNavigate('/contact')}
-            className="btn-brand-gradient inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
+        <div className="mt-6 rounded-3xl border border-white/10 bg-[#0e0e10] p-6 sm:p-8">
+          <div
+            key={activeStep.number}
+            className="animate-surface-enter flex flex-col justify-between gap-6 lg:flex-row lg:items-center"
           >
-            <span>Book discovery call</span>
-            <ArrowUpRight className="h-4 w-4" />
-          </button>
+            <div className="max-w-2xl">
+              <span className="font-mono-code text-xs font-medium text-[#ffb800] uppercase">
+                Stage {activeStep.number} &middot; {activeStep.timeline}
+              </span>
+              <h2 className="mt-2 text-2xl font-bold text-white">
+                {activeStep.title}
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#a8a8b0]">
+                {activeStep.summary}
+              </p>
+              <div className="font-mono-code mt-4 text-xs text-white/90">
+                Deliverable:{' '}
+                <span className="text-[#ffb800]">
+                  {activeStep.deliverable}
+                </span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onNavigate('/contact')}
+              className="btn-brand-gradient inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
+            >
+              <span>Book discovery call</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </button>
+          </div>
         </div>
 
         {/* Weekly Delivery Rhythm */}
@@ -162,7 +169,7 @@ export function WorkflowPage({ onNavigate }: WorkflowPageProps) {
                   key={diag.id}
                   type="button"
                   onClick={() => setActiveDiagramId(diag.id)}
-                  className={`cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                  className={`btn-press cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold sm:text-sm ${
                     active
                       ? 'border-[#ffb800] bg-gradient-to-r from-[#ffb800] to-[#ff5500] text-[#050505]'
                       : 'border-white/10 bg-[#0e0e10] text-[#a8a8b0] hover:text-white'
@@ -174,23 +181,27 @@ export function WorkflowPage({ onNavigate }: WorkflowPageProps) {
             })}
           </div>
 
-          <div className="mt-6 rounded-3xl border border-white/10 bg-[#0e0e10] p-7">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {activeDiagram.steps.map((step) => (
-                <div
-                  key={step}
-                  className="font-mono-code rounded-xl border border-white/10 bg-[#050505] p-4 text-xs font-semibold text-white"
-                >
-                  <span className="text-[#ffb800]">
-                    {step.split(' · ')[0]}
-                  </span>
-                  <div className="mt-1.5 text-sm font-sans font-semibold text-white">
-                    {step.split(' · ')[1]}
+          <div className="mt-6 rounded-3xl border border-white/10 bg-[#0e0e10] p-6 sm:p-7">
+            <div key={activeDiagram.id} className="animate-surface-enter">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {activeDiagram.steps.map((step) => (
+                  <div
+                    key={step}
+                    className="font-mono-code rounded-xl border border-white/10 bg-[#050505] p-4 text-xs font-semibold text-white"
+                  >
+                    <span className="text-[#ffb800]">
+                      {step.split(' · ')[0]}
+                    </span>
+                    <div className="mt-1.5 font-sans text-sm font-semibold text-white">
+                      {step.split(' · ')[1]}
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
+              <p className="mt-5 text-sm text-[#a8a8b0]">
+                {activeDiagram.note}
+              </p>
             </div>
-            <p className="mt-5 text-sm text-[#a8a8b0]">{activeDiagram.note}</p>
           </div>
         </div>
       </section>

@@ -20,12 +20,42 @@
 @layer base {
   :root {
     color-scheme: dark;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   }
 
   html {
     font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     background-color: #050505;
     color: #ffffff;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+
+  body {
+    overscroll-behavior: none;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  button,
+  [role="button"] {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  @media (pointer: coarse) {
+    input,
+    textarea,
+    select {
+      font-size: 16px;
+    }
   }
 
   .font-mono-code {
@@ -33,7 +63,7 @@
   }
 }
 
-/* Solar Aurora ambient glows matching AI Studio design */
+/* Solar Aurora ambient glows */
 .solar-aurora-hero {
   background:
     radial-gradient(
@@ -97,22 +127,110 @@
   filter: drop-shadow(0 0 18px rgba(255, 140, 0, 0.45));
 }
 
+/* Tactile press feedback (140ms ease-out) + capability-gated hover */
+.btn-press {
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.btn-press:active {
+  transform: scale(0.97);
+}
+
 /* Brand gradient CTA pill */
 .btn-brand-gradient {
   background: linear-gradient(90deg, #ffb800 0%, #ff5500 100%);
   color: #050505;
   box-shadow: 0 0 26px -4px rgba(255, 85, 0, 0.45);
-  transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
-}
-
-.btn-brand-gradient:hover {
-  filter: brightness(1.07);
-  box-shadow: 0 0 34px -2px rgba(255, 184, 0, 0.55);
-  transform: translateY(-1px);
+  transition:
+    transform 150ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    filter 180ms ease;
 }
 
 .btn-brand-gradient:active {
-  transform: translateY(0);
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-brand-gradient:hover {
+    filter: brightness(1.07);
+    box-shadow: 0 0 34px -2px rgba(255, 184, 0, 0.55);
+    transform: translateY(-1px);
+  }
+}
+
+/* Surface crossfade & modal transitions (never from scale(0), <= 250ms ease-out) */
+@keyframes surfaceEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes heroLeadEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroSupportEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOnly {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-surface-enter {
+  animation: surfaceEnter 220ms var(--ease-out) both;
+}
+
+.animate-modal-enter {
+  animation: modalEnter 220ms var(--ease-out) both;
+}
+
+.animate-hero-lead {
+  animation: heroLeadEnter 380ms var(--ease-out) both;
+}
+
+.animate-hero-support {
+  animation: heroSupportEnter 360ms var(--ease-out) 80ms both;
 }
 
 /* Mobile hero animated gradient backdrop */
@@ -180,5 +298,12 @@
   .mobile-gradient-orb-b,
   .mobile-gradient-sweep {
     animation: none;
+  }
+
+  .animate-surface-enter,
+  .animate-modal-enter,
+  .animate-hero-lead,
+  .animate-hero-support {
+    animation: fadeOnly 180ms ease both;
   }
 }

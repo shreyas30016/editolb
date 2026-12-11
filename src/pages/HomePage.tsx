@@ -69,7 +69,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </span>
               </div>
 
-              <h1 className="text-[34px] leading-[1.12] font-extrabold tracking-[-0.025em] text-white sm:text-5xl lg:text-[62px] lg:leading-[1.09]">
+              <h1 className="animate-hero-lead text-[34px] leading-[1.12] font-extrabold tracking-[-0.025em] text-white sm:text-5xl lg:text-[62px] lg:leading-[1.09]">
                 Your product has an{' '}
                 <span className="bg-gradient-to-r from-[#fff3c4] via-[#ffb800] to-[#ff5500] bg-clip-text text-transparent">
                   engineering
@@ -77,13 +77,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 team now.
               </h1>
 
-              <p className="mt-6 max-w-xl text-[16px] leading-relaxed text-[#a8a8b0] sm:text-lg">
+              <p className="animate-hero-support mt-6 max-w-xl text-[16px] leading-relaxed text-[#a8a8b0] sm:text-lg">
                 EditoLabs designs and builds custom websites, web applications,
                 and AI software around your exact workflow—from initial scope to
                 production launch.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <div className="animate-hero-support mt-8 flex flex-wrap items-center gap-3.5">
                 <button
                   type="button"
                   onClick={() => onNavigate('/contact')}
@@ -96,7 +96,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('/workflow')}
-                  className="cursor-pointer rounded-full border border-white/15 bg-[#0e0e10]/80 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:border-white/30 hover:bg-[#161619]"
+                  className="btn-press cursor-pointer rounded-full border border-white/15 bg-[#0e0e10]/80 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md hover:border-white/30 hover:bg-[#161619]"
                 >
                   Explore workflow
                 </button>
@@ -190,7 +190,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     key={stage.id}
                     type="button"
                     onClick={() => setActiveStageId(stage.id)}
-                    className={`cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
+                    className={`btn-press cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold sm:text-sm ${
                       isActive
                         ? 'border-[#ffb800] bg-gradient-to-r from-[#ffb800] to-[#ff5500] text-[#050505] shadow-[0_0_24px_-4px_rgba(255,184,0,0.5)]'
                         : 'border-white/10 bg-[#0e0e10]/85 text-[#a8a8b0] hover:border-white/25 hover:text-white'
@@ -202,35 +202,40 @@ export function HomePage({ onNavigate }: HomePageProps) {
               })}
             </div>
 
-            {/* Central Stage Card surrounded by subtle concentric ring borders */}
+            {/* Central Stage Card with smooth crossfade and stage progress */}
             <div className="relative rounded-3xl border border-white/10 bg-[#0e0e10]/90 p-6 shadow-2xl backdrop-blur-xl sm:p-8">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
-                <span className="font-mono-code text-xs font-medium tracking-[0.12em] text-[#ffb800] uppercase">
-                  {activeStage.stageCode}
-                </span>
-                <span className="font-mono-code rounded-full border border-white/10 bg-[#161619] px-3 py-1 text-xs text-[#a8a8b0]">
-                  {activeStage.timeline}
-                </span>
-              </div>
+              <div
+                key={activeStage.id}
+                className="animate-surface-enter"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+                  <span className="font-mono-code text-xs font-medium tracking-[0.12em] text-[#ffb800] uppercase">
+                    {activeStage.stageCode}
+                  </span>
+                  <span className="font-mono-code rounded-full border border-white/10 bg-[#161619] px-3 py-1 text-xs text-[#a8a8b0]">
+                    {activeStage.timeline}
+                  </span>
+                </div>
 
-              <h3 className="mt-5 text-2xl font-bold text-white">
-                {activeStage.title}
-              </h3>
+                <h3 className="mt-5 text-2xl font-bold text-white">
+                  {activeStage.title}
+                </h3>
 
-              <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
-                {activeStage.milestones.map((item) => (
-                  <div
-                    key={item.label}
-                    className="flex items-center justify-between rounded-xl border border-white/10 bg-[#050505]/75 px-4 py-3 sm:block sm:p-4"
-                  >
-                    <div className="text-xs font-medium text-[#a8a8b0]">
-                      {item.label}
+                <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
+                  {activeStage.milestones.map((item) => (
+                    <div
+                      key={item.label}
+                      className="flex items-center justify-between rounded-xl border border-white/10 bg-[#050505]/75 px-4 py-3 sm:block sm:p-4"
+                    >
+                      <div className="text-xs font-medium text-[#a8a8b0]">
+                        {item.label}
+                      </div>
+                      <div className="font-mono-code text-xs font-semibold text-[#ffb800] sm:mt-1.5 sm:text-sm">
+                        {item.status}
+                      </div>
                     </div>
-                    <div className="font-mono-code text-xs font-semibold text-[#ffb800] sm:mt-1.5 sm:text-sm">
-                      {item.status}
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -321,7 +326,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveFeatureId(tab.id)}
-                    className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                    className={`btn-press cursor-pointer rounded-full px-4 py-2 text-xs font-semibold sm:text-sm ${
                       active
                         ? 'bg-gradient-to-r from-[#ffb800] to-[#ff5500] text-[#050505]'
                         : 'text-[#a8a8b0] hover:text-white'
@@ -334,8 +339,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </div>
           </div>
 
-          <div className="mt-8 rounded-3xl border border-white/10 bg-[#0e0e10] p-7 sm:p-10">
-            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+          <div className="mt-8 rounded-3xl border border-white/10 bg-[#0e0e10] p-6 sm:p-10">
+            <div
+              key={activeFeature.id}
+              className="animate-surface-enter flex flex-col justify-between gap-6 md:flex-row md:items-center"
+            >
               <div className="max-w-xl">
                 <span className="font-mono-code text-[11px] font-medium tracking-[0.14em] text-[#ffb800] uppercase">
                   {activeFeature.eyebrow}
@@ -406,7 +414,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       </span>
                     </button>
                     {isOpen && (
-                      <p className="mt-3 pr-8 text-sm leading-relaxed text-[#a8a8b0]">
+                      <p className="animate-surface-enter mt-3 pr-8 text-sm leading-relaxed text-[#a8a8b0]">
                         {item.answer}
                       </p>
                     )}

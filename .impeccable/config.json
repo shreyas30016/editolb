@@ -11,6 +11,12 @@
         ],
         "createdAt": "2026-12-10T14:01:24.222Z",
         "reason": "teammate AI Studio design: intentional hero emphasis on 'engineering'"
+      },
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-12-11T05:29:27.496Z",
+        "reason": "teammate AI Studio design token: Plus Jakarta Sans + Source Code Pro"
       }
     ]
   }

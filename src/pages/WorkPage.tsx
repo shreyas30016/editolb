@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowUpRight, CheckCircle2, X } from 'lucide-react';
 import { CASE_STUDIES } from '../data/studioData';
 import type { CaseStudy, RoutePath } from '../types';
@@ -20,6 +20,15 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
     'All' | CaseStudy['category']
   >('All');
   const [activeStudy, setActiveStudy] = useState<CaseStudy | null>(null);
+
+  useEffect(() => {
+    if (!activeStudy) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveStudy(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeStudy]);
 
   const visibleStudies =
     selectedCategory === 'All'
@@ -58,7 +67,7 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                className={`btn-press cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold sm:text-sm ${
                   active
                     ? 'border-[#ffb800] bg-gradient-to-r from-[#ffb800] to-[#ff5500] text-[#050505]'
                     : 'border-white/10 bg-[#0e0e10] text-[#a8a8b0] hover:text-white'
@@ -79,7 +88,7 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
                 key={study.id}
                 type="button"
                 onClick={() => setActiveStudy(study)}
-                className={`group flex cursor-pointer flex-col justify-between rounded-3xl border bg-[#0e0e10] p-7 text-left transition-all hover:bg-[#161619] ${
+                className={`btn-press group flex cursor-pointer flex-col justify-between rounded-3xl border bg-[#0e0e10] p-6 text-left hover:bg-[#161619] sm:p-7 ${
                   isShipped
                     ? 'border-emerald-500/40 hover:border-emerald-400/70'
                     : 'border-white/10 hover:border-[#ffb800]/50'
@@ -134,7 +143,7 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
           onClick={() => setActiveStudy(null)}
         >
           <div
-            className="w-full max-w-2xl rounded-3xl border border-white/10 bg-[#0e0e10] p-6 shadow-2xl sm:p-8"
+            className="animate-modal-enter w-full max-w-2xl rounded-3xl border border-white/10 bg-[#0e0e10] p-6 shadow-2xl sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">

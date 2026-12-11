@@ -343,7 +343,7 @@ export function ContactPage({ initialType, initialBudget }: ContactPageProps) {
                           key={type}
                           type="button"
                           onClick={() => setProjectType(type)}
-                          className={`cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
+                          className={`btn-press cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold ${
                             active
                               ? 'border-[#ffb800] bg-gradient-to-r from-[#ffb800] to-[#ff5500] text-[#050505]'
                               : 'border-white/10 bg-[#050505]/70 text-[#a8a8b0] hover:border-white/25 hover:text-white'
@@ -370,7 +370,7 @@ export function ContactPage({ initialType, initialBudget }: ContactPageProps) {
                           key={opt}
                           type="button"
                           onClick={() => setBudget(opt)}
-                          className={`cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
+                          className={`btn-press cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold ${
                             active
                               ? 'border-[#ffb800] bg-gradient-to-r from-[#ffb800] to-[#ff5500] text-[#050505]'
                               : 'border-white/10 bg-[#050505]/70 text-[#a8a8b0] hover:border-white/25 hover:text-white'
@@ -397,6 +397,8 @@ export function ContactPage({ initialType, initialBudget }: ContactPageProps) {
                       name="name"
                       type="text"
                       required
+                      autoComplete="name"
+                      enterKeyHint="next"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your full name"
@@ -416,6 +418,8 @@ export function ContactPage({ initialType, initialBudget }: ContactPageProps) {
                       name="email"
                       type="email"
                       required
+                      autoComplete="email"
+                      enterKeyHint="next"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="name@company.com"
@@ -436,6 +440,8 @@ export function ContactPage({ initialType, initialBudget }: ContactPageProps) {
                     name="company"
                     type="text"
                     required
+                    autoComplete="organization"
+                    enterKeyHint="next"
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="Company or team name"
